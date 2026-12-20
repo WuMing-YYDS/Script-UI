@@ -184,7 +184,7 @@ end
       Main.BackgroundColor3 = Background
       Main.BorderColor3 = MainColor
       Main.Position = UDim2.new(0.5, 0, 0.5, 0)
-      Main.Size = UDim2.new(0, 572, 0, 353)
+      Main.Size = UDim2.new(0, 572, 0, 250)
       Main.ZIndex = 1
       Main.Active = true
       Main.Draggable = true
@@ -243,7 +243,7 @@ end
       TabMain.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
       TabMain.BackgroundTransparency = 1.000
       TabMain.Position = UDim2.new(0.217000037, 0, 0, 3)
-      TabMain.Size = UDim2.new(0, 448, 0, 353)
+      TabMain.Size = UDim2.new(0, 448, 0, 250)
       TabMain.Transparency = 1.0
       
       MainC.CornerRadius = UDim.new(0, 5.5)
@@ -269,7 +269,7 @@ end
       Side.BorderSizePixel = 0
       Side.ClipsDescendants = true
       Side.Position = UDim2.new(1, 0, 0, 0)
-      Side.Size = UDim2.new(0, 110, 0, 353)
+      Side.Size = UDim2.new(0, 110, 0, 250)
       Side.Transparency = 1.0
       
       SideG.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, zyColor), ColorSequenceKeypoint.new(1.00, zyColor)}
@@ -284,7 +284,7 @@ end
       TabBtns.BackgroundTransparency = 1.000
       TabBtns.BorderSizePixel = 0
       TabBtns.Position = UDim2.new(0, 0, 0.0973535776, 0)
-      TabBtns.Size = UDim2.new(0, 110, 0, 318)
+      TabBtns.Size = UDim2.new(0, 110, 0, -32)
       TabBtns.CanvasSize = UDim2.new(0, 0, 1, 0)
       TabBtns.ScrollBarThickness = 0
       
