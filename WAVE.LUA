@@ -28,7 +28,7 @@ function Ripple(obj)
 		Ripple.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
 		Ripple.BackgroundTransparency = 1.000
 		Ripple.ZIndex = 8
-		Ripple.Image = "rbxassetid://135248895905422"--背景
+		Ripple.Image = "rbxassetid://135248895905422"
 		Ripple.ImageTransparency = 0.800
 		Ripple.ScaleType = Enum.ScaleType.Fit
 		Ripple.ImageColor3 = Color3.fromRGB(139, 0, 255)
@@ -73,7 +73,7 @@ function switchTab(new)
   switchingTabs = false
 end
 
--- # Drag, Stolen from Kiriot or Wally # --
+-- # Drag # --
 function drag(frame, hold)
 	if not hold then
 		hold = frame
@@ -115,12 +115,12 @@ function drag(frame, hold)
 	end)
 end
 
-function library.new(library, name,theme)
+function library.new(library, name, theme)
     for _, v in next, services.CoreGui:GetChildren() do
         if v.Name == "frosty" then
           v:Destroy()
         end
-      end
+    end
 -------------------------AL------------------------------
 ALTransparency = 0.6
 ALcolor = Color3.fromRGB(0,255,127)
@@ -130,7 +130,7 @@ if theme == 'dark' then
     Background = Color3.fromRGB(25, 25, 25)
     zyColor= Color3.fromRGB(25, 25, 25)
     beijingColor = Color3.fromRGB(25, 25, 25)
-    else
+else
     MainColor = Color3.fromRGB(25, 25, 25)
     Background = Color3.fromRGB(25, 25, 25)
     zyColor= Color3.fromRGB(25, 25, 25)
@@ -168,15 +168,15 @@ end
           dogent:Destroy()
       end
       
-          function ToggleUILib()
-            if not ToggleUI then
-                dogent.Enabled = false
-                ToggleUI = true
-                else
-                ToggleUI = false
-                dogent.Enabled = true
-            end
+      function ToggleUILib()
+        if not ToggleUI then
+            dogent.Enabled = false
+            ToggleUI = true
+        else
+            ToggleUI = false
+            dogent.Enabled = true
         end
+      end
       
       Main.Name = "Main"
       Main.Parent = dogent
@@ -184,7 +184,8 @@ end
       Main.BackgroundColor3 = Background
       Main.BorderColor3 = MainColor
       Main.Position = UDim2.new(0.5, 0, 0.5, 0)
-      Main.Size = UDim2.new(0, 572, 0, 250)
+      -- ★ 已改为 488 × 286
+      Main.Size = UDim2.new(0, 488, 0, 286)
       Main.ZIndex = 1
       Main.Active = true
       Main.Draggable = true
@@ -216,10 +217,9 @@ end
       DropShadow.BackgroundTransparency = 1.000
       DropShadow.Position = UDim2.new(0.5, 0, 0.5, 0)
       DropShadow.Size = UDim2.new(1, 10, 1, 10)
-      DropShadow.Image = "rbxassetid://135248895905422" -- 背景   
+      DropShadow.Image = "rbxassetid://135248895905422"
       DropShadow.ImageColor3 = Color3.fromRGB(255,255,255)
       DropShadow.SliceCenter = Rect.new(49, 49, 450, 450)
-
 
       UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(0.10, Color3.fromRGB(255, 127, 0)), ColorSequenceKeypoint.new(0.20, Color3.fromRGB(255, 255, 0)), ColorSequenceKeypoint.new(0.30, Color3.fromRGB(0, 255, 0)), ColorSequenceKeypoint.new(0.40, Color3.fromRGB(0, 255, 255)), ColorSequenceKeypoint.new(0.50, Color3.fromRGB(0, 0, 255)), ColorSequenceKeypoint.new(0.60, Color3.fromRGB(139, 0, 255)), ColorSequenceKeypoint.new(0.70, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(0.80, Color3.fromRGB(255, 127, 0)), ColorSequenceKeypoint.new(0.90, Color3.fromRGB(255, 255, 0)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(0, 255, 0))}
 
@@ -228,34 +228,35 @@ end
       local tween = TweenService:Create(UIGradient, tweeninfo, {Rotation = 360})
       tween:Play()
 
-          function toggleui()
-            toggled = not toggled
-            spawn(function()
-                if toggled then wait(0.3) end
-            end)
-            Tween(Main, {0.3, 'Sine', 'InOut'}, {
-                Size = UDim2.new(0, 609, 0, (toggled and 505 or 0))
-            })
-        end
+      function toggleui()
+        toggled = not toggled
+        spawn(function()
+            if toggled then wait(0.3) end
+        end)
+        Tween(Main, {0.3, 'Sine', 'InOut'}, {
+            Size = UDim2.new(0, 488, 0, (toggled and 400 or 286))
+        })
+      end
       
       TabMain.Name = "TabMain"
       TabMain.Parent = Main
       TabMain.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
       TabMain.BackgroundTransparency = 1.000
-      TabMain.Position = UDim2.new(0.217000037, 0, 0, 3)
-      TabMain.Size = UDim2.new(0, 448, 0, 250)
+      -- ★ 自适应右侧内容区
+      TabMain.Position = UDim2.new(0, 118, 0, 0)
+      TabMain.Size = UDim2.new(1, -118, 1, 0)
       TabMain.Transparency = 1.0
       
       MainC.CornerRadius = UDim.new(0, 5.5)
       MainC.Name = "MainC"
       MainC.Parent = Frame
       
-      
       SB.Name = "SB"
       SB.Parent = Main
       SB.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
       SB.BorderColor3 = MainColor
-      SB.Size = UDim2.new(0, 8, 0, 353)
+      -- ★ 自适应高度
+      SB.Size = UDim2.new(0, 8, 1, 0)
       SB.Transparency = 1.0
       
       SBC.CornerRadius = UDim.new(0, 6)
@@ -269,7 +270,8 @@ end
       Side.BorderSizePixel = 0
       Side.ClipsDescendants = true
       Side.Position = UDim2.new(1, 0, 0, 0)
-      Side.Size = UDim2.new(0, 110, 0, 250)
+      -- ★ 自适应高度
+      Side.Size = UDim2.new(0, 110, 1, 0)
       Side.Transparency = 1.0
       
       SideG.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, zyColor), ColorSequenceKeypoint.new(1.00, zyColor)}
@@ -283,8 +285,9 @@ end
       TabBtns.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
       TabBtns.BackgroundTransparency = 1.000
       TabBtns.BorderSizePixel = 0
-      TabBtns.Position = UDim2.new(0, 0, 0.0973535776, 0)
-      TabBtns.Size = UDim2.new(0, 110, 0, -32)
+      -- ★ 自适应高度
+      TabBtns.Position = UDim2.new(0, 0, 0, 28)
+      TabBtns.Size = UDim2.new(0, 110, 1, -30)
       TabBtns.CanvasSize = UDim2.new(0, 0, 1, 0)
       TabBtns.ScrollBarThickness = 0
       
@@ -297,8 +300,8 @@ end
       ScriptTitle.Parent = Side
       ScriptTitle.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
       ScriptTitle.BackgroundTransparency = 1.000
-      ScriptTitle.Position = UDim2.new(0, 0, 0.00953488424, 0)
-      ScriptTitle.Size = UDim2.new(0, 102, 0, 20)
+      ScriptTitle.Position = UDim2.new(0, 4, 0, 4)
+      ScriptTitle.Size = UDim2.new(1, -8, 0, 20)
       ScriptTitle.Font = Enum.Font.GothamSemibold
       ScriptTitle.Text = name
       ScriptTitle.TextColor3 = Color3.fromRGB(139, 0, 255)
@@ -373,7 +376,6 @@ end
             gradient.Rotation = 0 
             if counter == #list - 1 and status == "up" then
                 gradient.Color = s({ 
-     
                     kpt(0, list[1]), 
                     kpt(0.5, list[#list]), 
                     kpt(1, gradient.Color.Keypoints[3].Value)
@@ -412,27 +414,6 @@ end
       TabBtnsL:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
         TabBtns.CanvasSize = UDim2.new(0, 0, 0, TabBtnsL.AbsoluteContentSize.Y + 18)
       end)
-      
-      --[[
-      Open.Name = "Open"
-      Open.Parent = dogent
-      Open.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
-      Open.Position = UDim2.new(0.00829315186, 0, 0.31107837, 0)
-      Open.Size = UDim2.new(0, 61, 0, 32)
-      Open.Font = Enum.Font.SourceSans
-      Open.Text = "King.Script/King"
-      Open.TextColor3 = Color3.fromRGB(139, 0, 255)
-      Open.TextSize = 15.000
-      Open.Active = true
-      Open.Draggable = true
-      Open.MouseButton1Click:Connect(function()
-          Main.Visible = not Main.Visible
-          Open.Text=Main.Visible and "King.Script    " or "King  "
-      end)
-]]
-
-
--- Properties:
 
 Frame.Parent = dogent
 Frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -452,10 +433,10 @@ Open.BorderSizePixel = 0
 Open.Size = UDim2.new(0, 50, 0, 50)
 Open.Active = true
 Open.Draggable = true
-Open.Image = "rbxassetid://105163234296672"--初始按钮
+Open.Image = "rbxassetid://105163234296672"
 Open.MouseButton1Click:Connect(function()
   Main.Visible = not Main.Visible
-  Open.Image = Main.Visible and "rbxassetid://126200447556269" or "rbxassetid://126200447556269" --按钮
+  Open.Image = Main.Visible and "rbxassetid://126200447556269" or "rbxassetid://126200447556269"
 end)
 
 UICorner_2.CornerRadius = UDim.new(0, 90)
@@ -529,12 +510,12 @@ UIG.Parent = Open
         TabL:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
           Tab.CanvasSize = UDim2.new(0, 0, 0, TabL.AbsoluteContentSize.Y + 8)
         end)
-------------------------------------------------------AL.King    -------------------------------------------------------
+------------------------------------------------------AL.King -------------------------------------------------------
     local sound = Instance.new("Sound")
-    sound.SoundId = "rbxassetid://6797864253" --    id
+    sound.SoundId = "rbxassetid://6797864253"
     sound.Parent = game.Workspace
     sound:Play()
---------------- ָ   ------------------------------- ָ   ------------------------------- ָ   ----------------
+
         local tab = {}
         function tab.section(tab, name, TabVal)
           local Section = Instance.new("Frame")
@@ -552,7 +533,7 @@ UIG.Parent = Open
           Section.BackgroundTransparency = 1.000
           Section.BorderSizePixel = 0
           Section.ClipsDescendants = true
-          Section.Size = UDim2.new(0.981000006, 0, 0, 36)
+          Section.Size = UDim2.new(1, -8, 0, 34)
           
           SectionC.CornerRadius = UDim.new(0, 6)
           SectionC.Name = "SectionC"
@@ -562,19 +543,19 @@ UIG.Parent = Open
           SectionText.Parent = Section
           SectionText.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
           SectionText.BackgroundTransparency = 1.000
-          SectionText.Position = UDim2.new(0.0887396261, 0, 0, 0)
-          SectionText.Size = UDim2.new(0, 401, 0, 36)
+          SectionText.Position = UDim2.new(0, 34, 0, 0)
+          SectionText.Size = UDim2.new(1, -40, 0, 34)
           SectionText.Font = Enum.Font.GothamSemibold
           SectionText.Text = name
           SectionText.TextColor3 = ALcolor
-          SectionText.TextSize = 16.000
+          SectionText.TextSize = 15.000
           SectionText.TextXAlignment = Enum.TextXAlignment.Left
           
           SectionOpen.Name = "SectionOpen"
           SectionOpen.Parent = SectionText
           SectionOpen.BackgroundTransparency = 1
           SectionOpen.BorderSizePixel = 0
-          SectionOpen.Position = UDim2.new(0, -33, 0, 5)
+          SectionOpen.Position = UDim2.new(0, -28, 0, 4)
           SectionOpen.Size = UDim2.new(0, 26, 0, 26)
           SectionOpen.Image = "rbxassetid://16060333448"
           
@@ -597,31 +578,31 @@ UIG.Parent = Open
           Objs.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
           Objs.BackgroundTransparency = 1
           Objs.BorderSizePixel = 0
-          Objs.Position = UDim2.new(0, 6, 0, 36)
-          Objs.Size = UDim2.new(0.986347735, 0, 0, 0)
+          Objs.Position = UDim2.new(0, 6, 0, 34)
+          Objs.Size = UDim2.new(1, -12, 0, 0)
     
           ObjsL.Name = "ObjsL"
           ObjsL.Parent = Objs
           ObjsL.SortOrder = Enum.SortOrder.LayoutOrder
-          ObjsL.Padding = UDim.new(0, 8) 
+          ObjsL.Padding = UDim.new(0, 6) 
           
           local open = TabVal
           if TabVal ~= false then
-            Section.Size = UDim2.new(0.981000006, 0, 0, open and 36 + ObjsL.AbsoluteContentSize.Y + 8 or 36)
+            Section.Size = UDim2.new(1, -8, 0, open and 34 + ObjsL.AbsoluteContentSize.Y + 8 or 34)
             SectionOpened.ImageTransparency = (open and 0 or 1)
             SectionOpen.ImageTransparency = (open and 1 or 0)
           end
           
           SectionToggle.MouseButton1Click:Connect(function()
             open = not open
-            Section.Size = UDim2.new(0.981000006, 0, 0, open and 36 + ObjsL.AbsoluteContentSize.Y + 8 or 36)
+            Section.Size = UDim2.new(1, -8, 0, open and 34 + ObjsL.AbsoluteContentSize.Y + 8 or 34)
             SectionOpened.ImageTransparency = (open and 0 or 1)
             SectionOpen.ImageTransparency = (open and 1 or 0)
           end)
     
           ObjsL:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
             if not open then return end
-            Section.Size = UDim2.new(0.981000006, 0, 0, 36 + ObjsL.AbsoluteContentSize.Y + 8)
+            Section.Size = UDim2.new(1, -8, 0, 34 + ObjsL.AbsoluteContentSize.Y + 8)
           end)
     
           local section = {}
@@ -638,19 +619,19 @@ UIG.Parent = Open
             BtnModule.BackgroundTransparency = 1.000
             BtnModule.BorderSizePixel = 0
             BtnModule.Position = UDim2.new(0, 0, 0, 0)
-            BtnModule.Size = UDim2.new(0, 428, 0, 38)
+            BtnModule.Size = UDim2.new(1, 0, 0, 34)
             BtnModule.Transparency = 0.75
             
             Btn.Name = "Btn"
             Btn.Parent = BtnModule
             Btn.BackgroundColor3 = zyColor
             Btn.BorderSizePixel = 0
-            Btn.Size = UDim2.new(0, 428, 0, 38)
+            Btn.Size = UDim2.new(1, 0, 0, 34)
             Btn.AutoButtonColor = false
             Btn.Font = Enum.Font.GothamSemibold
             Btn.Text = "   " .. text
             Btn.TextColor3 = ALcolor
-            Btn.TextSize = 16.000
+            Btn.TextSize = 14.000
             Btn.TextXAlignment = Enum.TextXAlignment.Left
             Btn.BackgroundTransparency = ALTransparency
             
@@ -662,36 +643,36 @@ UIG.Parent = Open
                 spawn(function()
                     Ripple(Btn)
                 end)
-                    spawn(callback)
-                end)
-            end
+                spawn(callback)
+            end)
+          end
     
-        function section:Label(text)
-          local LabelModule = Instance.new("Frame")
-          local TextLabel = Instance.new("TextLabel")
-          local LabelC = Instance.new("UICorner")
-          
-          LabelModule.Name = "LabelModule"
-          LabelModule.Parent = Objs
-          LabelModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
-          LabelModule.BackgroundTransparency = 1.000
-          LabelModule.BorderSizePixel = 0
-          LabelModule.Position = UDim2.new(0, 0, NAN, 0)
-          LabelModule.Size = UDim2.new(0, 428, 0, 19)
-          TextLabel.Parent = LabelModule
-          TextLabel.BackgroundColor3 = zyColor
-          TextLabel.Size = UDim2.new(0, 428, 0, 22)
-          TextLabel.Font = Enum.Font.GothamSemibold
-          TextLabel.Text = text
-          TextLabel.TextColor3 = ALcolor
-          TextLabel.BackgroundTransparency = ALTransparency
-          TextLabel.TextSize = 14.000
+          function section:Label(text)
+            local LabelModule = Instance.new("Frame")
+            local TextLabel = Instance.new("TextLabel")
+            local LabelC = Instance.new("UICorner")
+            
+            LabelModule.Name = "LabelModule"
+            LabelModule.Parent = Objs
+            LabelModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
+            LabelModule.BackgroundTransparency = 1.000
+            LabelModule.BorderSizePixel = 0
+            LabelModule.Position = UDim2.new(0, 0, 0, 0)
+            LabelModule.Size = UDim2.new(1, 0, 0, 20)
+            TextLabel.Parent = LabelModule
+            TextLabel.BackgroundColor3 = zyColor
+            TextLabel.Size = UDim2.new(1, 0, 0, 20)
+            TextLabel.Font = Enum.Font.GothamSemibold
+            TextLabel.Text = text
+            TextLabel.TextColor3 = ALcolor
+            TextLabel.BackgroundTransparency = ALTransparency
+            TextLabel.TextSize = 13.000
     
-          LabelC.CornerRadius = UDim.new(0, 6)
-          LabelC.Name = "LabelC"
-          LabelC.Parent = TextLabel
-          return TextLabel
-        end
+            LabelC.CornerRadius = UDim.new(0, 6)
+            LabelC.Name = "LabelC"
+            LabelC.Parent = TextLabel
+            return TextLabel
+          end
     
           function section.Toggle(section, text, flag, enabled, callback)
             local callback = callback or function() end
@@ -715,19 +696,19 @@ UIG.Parent = Open
             ToggleModule.BackgroundTransparency = 1.000
             ToggleModule.BorderSizePixel = 0
             ToggleModule.Position = UDim2.new(0, 0, 0, 0)
-            ToggleModule.Size = UDim2.new(0, 428, 0, 38)
+            ToggleModule.Size = UDim2.new(1, 0, 0, 34)
             
             ToggleBtn.Name = "ToggleBtn"
             ToggleBtn.Parent = ToggleModule
             ToggleBtn.BackgroundColor3 = zyColor
             ToggleBtn.BackgroundTransparency = ALTransparency
             ToggleBtn.BorderSizePixel = 0
-            ToggleBtn.Size = UDim2.new(0, 428, 0, 38)
+            ToggleBtn.Size = UDim2.new(1, 0, 0, 34)
             ToggleBtn.AutoButtonColor = false
             ToggleBtn.Font = Enum.Font.GothamSemibold
             ToggleBtn.Text = "   " .. text
             ToggleBtn.TextColor3 = ALcolor
-            ToggleBtn.TextSize = 16.000
+            ToggleBtn.TextSize = 14.000
             ToggleBtn.TextXAlignment = Enum.TextXAlignment.Left
             
             ToggleBtnC.CornerRadius = UDim.new(0, 6)
@@ -739,13 +720,14 @@ UIG.Parent = Open
             ToggleDisable.BackgroundColor3 = Background
             ToggleDisable.BackgroundTransparency = 0.5
             ToggleDisable.BorderSizePixel = 0
-            ToggleDisable.Position = UDim2.new(0.901869178, 0, 0.208881587, 0)
-            ToggleDisable.Size = UDim2.new(0, 36, 0, 22)
+            ToggleDisable.AnchorPoint = Vector2.new(1, 0.5)
+            ToggleDisable.Position = UDim2.new(1, -8, 0.5, 0)
+            ToggleDisable.Size = UDim2.new(0, 36, 0, 20)
             
             ToggleSwitch.Name = "ToggleSwitch"
             ToggleSwitch.Parent = ToggleDisable
             ToggleSwitch.BackgroundColor3 = beijingColor
-            ToggleSwitch.Size = UDim2.new(0, 24, 0, 22)
+            ToggleSwitch.Size = UDim2.new(0, 22, 0, 20)
             
             ToggleSwitchC.CornerRadius = UDim.new(0, 6)
             ToggleSwitchC.Name = "ToggleSwitchC"
@@ -766,8 +748,8 @@ UIG.Parent = Open
               Module = ToggleModule
             }
             
-            if enabled ~= false then
-                funcs:SetState(flag,true)
+            if enabled == true then
+                funcs:SetState(true)
             end
     
             ToggleBtn.MouseButton1Click:Connect(function()
@@ -823,18 +805,19 @@ UIG.Parent = Open
             KeybindModule.BackgroundTransparency = 1.000
             KeybindModule.BorderSizePixel = 0
             KeybindModule.Position = UDim2.new(0, 0, 0, 0)
-            KeybindModule.Size = UDim2.new(0, 428, 0, 38)
+            KeybindModule.Size = UDim2.new(1, 0, 0, 34)
             
             KeybindBtn.Name = "KeybindBtn"
             KeybindBtn.Parent = KeybindModule
             KeybindBtn.BackgroundColor3 = zyColor
+            KeybindBtn.BackgroundTransparency = ALTransparency
             KeybindBtn.BorderSizePixel = 0
-            KeybindBtn.Size = UDim2.new(0, 428, 0, 38)
+            KeybindBtn.Size = UDim2.new(1, 0, 0, 34)
             KeybindBtn.AutoButtonColor = false
             KeybindBtn.Font = Enum.Font.GothamSemibold
             KeybindBtn.Text = "   " .. text
             KeybindBtn.TextColor3 = ALcolor
-            KeybindBtn.TextSize = 16.000
+            KeybindBtn.TextSize = 14.000
             KeybindBtn.TextXAlignment = Enum.TextXAlignment.Left
             
             KeybindBtnC.CornerRadius = UDim.new(0, 6)
@@ -845,13 +828,12 @@ UIG.Parent = Open
             KeybindValue.Parent = KeybindBtn
             KeybindValue.BackgroundColor3 = Background
             KeybindValue.BorderSizePixel = 0
-            KeybindValue.Position = UDim2.new(0.763033211, 0, 0.289473683, 0)
-            KeybindValue.Size = UDim2.new(0, 100, 0, 28)
+            KeybindValue.Size = UDim2.new(0, 70, 0, 24)
             KeybindValue.AutoButtonColor = false
             KeybindValue.Font = Enum.Font.Gotham
             KeybindValue.Text = keyTxt
             KeybindValue.TextColor3 = Color3.fromRGB(139, 0, 255)
-            KeybindValue.TextSize = 14.000
+            KeybindValue.TextSize = 13.000
             
             KeybindValueC.CornerRadius = UDim.new(0, 6)
             KeybindValueC.Name = "KeybindValueC"
@@ -892,9 +874,9 @@ UIG.Parent = Open
             end)
     
             KeybindValue:GetPropertyChangedSignal("TextBounds"):Connect(function()
-              KeybindValue.Size = UDim2.new(0, KeybindValue.TextBounds.X + 30, 0, 28)
+              KeybindValue.Size = UDim2.new(0, KeybindValue.TextBounds.X + 20, 0, 24)
             end)
-            KeybindValue.Size = UDim2.new(0, KeybindValue.TextBounds.X + 30, 0, 28)
+            KeybindValue.Size = UDim2.new(0, KeybindValue.TextBounds.X + 20, 0, 24)
           end
     
           function section.Textbox(section, text, flag, default, callback)
@@ -920,19 +902,19 @@ UIG.Parent = Open
             TextboxModule.BackgroundTransparency = 1.000
             TextboxModule.BorderSizePixel = 0
             TextboxModule.Position = UDim2.new(0, 0, 0, 0)
-            TextboxModule.Size = UDim2.new(0, 428, 0, 38)
+            TextboxModule.Size = UDim2.new(1, 0, 0, 34)
             
             TextboxBack.Name = "TextboxBack"
             TextboxBack.Parent = TextboxModule
             TextboxBack.BackgroundColor3 = zyColor
             TextboxBack.BackgroundTransparency = ALTransparency
             TextboxBack.BorderSizePixel = 0
-            TextboxBack.Size = UDim2.new(0, 428, 0, 38)
+            TextboxBack.Size = UDim2.new(1, 0, 0, 34)
             TextboxBack.AutoButtonColor = false
             TextboxBack.Font = Enum.Font.GothamSemibold
             TextboxBack.Text = "   " .. text
             TextboxBack.TextColor3 = ALcolor
-            TextboxBack.TextSize = 16.000
+            TextboxBack.TextSize = 14.000
             TextboxBack.TextXAlignment = Enum.TextXAlignment.Left
             
             TextboxBackC.CornerRadius = UDim.new(0, 6)
@@ -943,13 +925,12 @@ UIG.Parent = Open
             BoxBG.Parent = TextboxBack
             BoxBG.BackgroundColor3 = Background
             BoxBG.BorderSizePixel = 0
-            BoxBG.Position = UDim2.new(0.763033211, 0, 0.289473683, 0)
-            BoxBG.Size = UDim2.new(0, 100, 0, 28)
+            BoxBG.Size = UDim2.new(0, 80, 0, 24)
             BoxBG.AutoButtonColor = false
             BoxBG.Font = Enum.Font.Gotham
             BoxBG.Text = ""
             BoxBG.TextColor3 = Color3.fromRGB(139, 0, 255)
-            BoxBG.TextSize = 14.000
+            BoxBG.TextSize = 13.000
             
             BoxBGC.CornerRadius = UDim.new(0, 6)
             BoxBGC.Name = "BoxBGC"
@@ -963,7 +944,7 @@ UIG.Parent = Open
             TextBox.Font = Enum.Font.Gotham
             TextBox.Text = default
             TextBox.TextColor3 = Color3.fromRGB(139, 0, 255)
-            TextBox.TextSize = 14.000
+            TextBox.TextSize = 13.000
             
             TextboxBackL.Name = "TextboxBackL"
             TextboxBackL.Parent = TextboxBack
@@ -984,9 +965,9 @@ UIG.Parent = Open
             end)
     
             TextBox:GetPropertyChangedSignal("TextBounds"):Connect(function()
-              BoxBG.Size = UDim2.new(0, TextBox.TextBounds.X + 30, 0, 28)
+              BoxBG.Size = UDim2.new(0, TextBox.TextBounds.X + 20, 0, 24)
             end)
-            BoxBG.Size = UDim2.new(0, TextBox.TextBounds.X + 30, 0, 28)
+            BoxBG.Size = UDim2.new(0, TextBox.TextBounds.X + 20, 0, 24)
           end
     
           function section.Slider(section, text, flag, default, min, max, precise, callback)
@@ -1021,19 +1002,19 @@ UIG.Parent = Open
             SliderModule.BackgroundTransparency = 1.000
             SliderModule.BorderSizePixel = 0
             SliderModule.Position = UDim2.new(0, 0, 0, 0)
-            SliderModule.Size = UDim2.new(0, 428, 0, 38)
+            SliderModule.Size = UDim2.new(1, 0, 0, 34)
             
             SliderBack.Name = "SliderBack"
             SliderBack.Parent = SliderModule
             SliderBack.BackgroundColor3 = zyColor
             SliderBack.BackgroundTransparency = ALTransparency
             SliderBack.BorderSizePixel = 0
-            SliderBack.Size = UDim2.new(0, 428, 0, 38)
+            SliderBack.Size = UDim2.new(1, 0, 0, 34)
             SliderBack.AutoButtonColor = false
             SliderBack.Font = Enum.Font.GothamSemibold
             SliderBack.Text = "   " .. text
             SliderBack.TextColor3 = ALcolor
-            SliderBack.TextSize = 16.000
+            SliderBack.TextSize = 14.000
             SliderBack.TextXAlignment = Enum.TextXAlignment.Left
             
             SliderBackC.CornerRadius = UDim.new(0, 6)
@@ -1046,8 +1027,8 @@ UIG.Parent = Open
             SliderBar.BackgroundColor3 = Background
             SliderBar.BackgroundTransparency = ALTransparency
             SliderBar.BorderSizePixel = 0
-            SliderBar.Position = UDim2.new(0.369000018, 40, 0.5, 0)
-            SliderBar.Size = UDim2.new(0, 140, 0, 12)
+            SliderBar.Position = UDim2.new(0, 102, 0.5, 0)
+            SliderBar.Size = UDim2.new(1, -176, 0, 10)
             
             SliderBarC.CornerRadius = UDim.new(0, 4)
             SliderBarC.Name = "SliderBarC"
@@ -1057,7 +1038,7 @@ UIG.Parent = Open
             SliderPart.Parent = SliderBar
             SliderPart.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             SliderPart.BorderSizePixel = 0
-            SliderPart.Size = UDim2.new(0, 54, 0, 13)
+            SliderPart.Size = UDim2.new(0.5, 0, 1, 0)
             
             SliderPartC.CornerRadius = UDim.new(0, 4)
             SliderPartC.Name = "SliderPartC"
@@ -1068,13 +1049,14 @@ UIG.Parent = Open
             SliderValBG.BackgroundColor3 = Background
             SliderValBG.BackgroundTransparency = ALTransparency
             SliderValBG.BorderSizePixel = 0
-            SliderValBG.Position = UDim2.new(0.883177578, 0, 0.131578952, 0)
-            SliderValBG.Size = UDim2.new(0, 44, 0, 28)
+            SliderValBG.AnchorPoint = Vector2.new(1, 0.5)
+            SliderValBG.Position = UDim2.new(1, -6, 0.5, 0)
+            SliderValBG.Size = UDim2.new(0, 42, 0, 24)
             SliderValBG.AutoButtonColor = false
             SliderValBG.Font = Enum.Font.Gotham
             SliderValBG.Text = ""
             SliderValBG.TextColor3 = Color3.fromRGB(139, 0, 255)
-            SliderValBG.TextSize = 14.000
+            SliderValBG.TextSize = 13.000
             
             SliderValBGC.CornerRadius = UDim.new(0, 6)
             SliderValBGC.Name = "SliderValBGC"
@@ -1087,35 +1069,36 @@ UIG.Parent = Open
             SliderValue.BorderSizePixel = 0
             SliderValue.Size = UDim2.new(1, 0, 1, 0)
             SliderValue.Font = Enum.Font.Gotham
-            SliderValue.Text = "1000"
+            SliderValue.Text = tostring(default)
             SliderValue.TextColor3 = Color3.fromRGB(139, 0, 255)
-            SliderValue.TextSize = 14.000
+            SliderValue.TextSize = 13.000
             
             MinSlider.Name = "MinSlider"
             MinSlider.Parent = SliderModule
             MinSlider.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             MinSlider.BackgroundTransparency = 1.000
             MinSlider.BorderSizePixel = 0
-            MinSlider.Position = UDim2.new(0.296728969, 40, 0.236842096, 0)
-            MinSlider.Size = UDim2.new(0, 20, 0, 20)
+            MinSlider.Position = UDim2.new(0, 76, 0.5, 0)
+            MinSlider.AnchorPoint = Vector2.new(0, 0.5)
+            MinSlider.Size = UDim2.new(0, 18, 0, 24)
             MinSlider.Font = Enum.Font.Gotham
             MinSlider.Text = "-"
             MinSlider.TextColor3 = ALcolor
-            MinSlider.TextSize = 24.000
+            MinSlider.TextSize = 20.000
             MinSlider.TextWrapped = true
             
             AddSlider.Name = "AddSlider"
             AddSlider.Parent = SliderModule
-            AddSlider.AnchorPoint = Vector2.new(0, 0.5)
+            AddSlider.AnchorPoint = Vector2.new(1, 0.5)
             AddSlider.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             AddSlider.BackgroundTransparency = 1.000
             AddSlider.BorderSizePixel = 0
-            AddSlider.Position = UDim2.new(0.810906529, 0, 0.5, 0)
-            AddSlider.Size = UDim2.new(0, 20, 0, 20)
+            AddSlider.Position = UDim2.new(1, -52, 0.5, 0)
+            AddSlider.Size = UDim2.new(0, 18, 0, 24)
             AddSlider.Font = Enum.Font.Gotham
             AddSlider.Text = "+"
             AddSlider.TextColor3 = ALcolor
-            AddSlider.TextSize = 24.000
+            AddSlider.TextSize = 20.000
             AddSlider.TextWrapped = true
             
             local funcs = {
@@ -1224,6 +1207,7 @@ UIG.Parent = Open
     
             return funcs
           end
+
           function section.Dropdown(section, text, flag, options, callback)
             local callback = callback or function() end
             local options = options or {}
@@ -1248,19 +1232,19 @@ UIG.Parent = Open
             DropdownModule.BorderSizePixel = 0
             DropdownModule.ClipsDescendants = true
             DropdownModule.Position = UDim2.new(0, 0, 0, 0)
-            DropdownModule.Size = UDim2.new(0, 428, 0, 38)
+            DropdownModule.Size = UDim2.new(1, 0, 0, 34)
             
             DropdownTop.Name = "DropdownTop"
             DropdownTop.Parent = DropdownModule
             DropdownTop.BackgroundColor3 = zyColor
             DropdownTop.BackgroundTransparency = ALTransparency
             DropdownTop.BorderSizePixel = 0
-            DropdownTop.Size = UDim2.new(0, 428, 0, 38)
+            DropdownTop.Size = UDim2.new(1, 0, 0, 34)
             DropdownTop.AutoButtonColor = false
             DropdownTop.Font = Enum.Font.GothamSemibold
             DropdownTop.Text = ""
             DropdownTop.TextColor3 = ALcolor
-            DropdownTop.TextSize = 16.000
+            DropdownTop.TextSize = 14.000
             DropdownTop.TextXAlignment = Enum.TextXAlignment.Left
             
             DropdownTopC.CornerRadius = UDim.new(0, 6)
@@ -1269,16 +1253,16 @@ UIG.Parent = Open
             
             DropdownOpen.Name = "DropdownOpen"
             DropdownOpen.Parent = DropdownTop
-            DropdownOpen.AnchorPoint = Vector2.new(0, 0.5)
+            DropdownOpen.AnchorPoint = Vector2.new(1, 0.5)
             DropdownOpen.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             DropdownOpen.BackgroundTransparency = 1.000
             DropdownOpen.BorderSizePixel = 0
-            DropdownOpen.Position = UDim2.new(0.918383181, 0, 0.5, 0)
+            DropdownOpen.Position = UDim2.new(1, -6, 0.5, 0)
             DropdownOpen.Size = UDim2.new(0, 20, 0, 20)
             DropdownOpen.Font = Enum.Font.Gotham
             DropdownOpen.Text = "+"
             DropdownOpen.TextColor3 = ALcolor
-            DropdownOpen.TextSize = 24.000
+            DropdownOpen.TextSize = 22.000
             DropdownOpen.TextWrapped = true
             
             DropdownText.Name = "DropdownText"
@@ -1286,14 +1270,14 @@ UIG.Parent = Open
             DropdownText.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             DropdownText.BackgroundTransparency = 1.000
             DropdownText.BorderSizePixel = 0
-            DropdownText.Position = UDim2.new(0.0373831764, 0, 0, 0)
-            DropdownText.Size = UDim2.new(0, 184, 0, 38)
+            DropdownText.Position = UDim2.new(0, 8, 0, 0)
+            DropdownText.Size = UDim2.new(1, -34, 0, 34)
             DropdownText.Font = Enum.Font.GothamSemibold
             DropdownText.PlaceholderColor3 = Color3.fromRGB(139, 0, 255)
             DropdownText.PlaceholderText = text
             DropdownText.Text = ""
             DropdownText.TextColor3 = Color3.fromRGB(139, 0, 255)
-            DropdownText.TextSize = 16.000
+            DropdownText.TextSize = 14.000
             DropdownText.TextXAlignment = Enum.TextXAlignment.Left
             
             DropdownModuleL.Name = "DropdownModuleL"
@@ -1334,7 +1318,7 @@ UIG.Parent = Open
               open = not open
               if open then setAllVisible() end
               DropdownOpen.Text = (open and "-" or "+")
-              DropdownModule.Size = UDim2.new(0, 428, 0, (open and DropdownModuleL.AbsoluteContentSize.Y + 4 or 38))
+              DropdownModule.Size = UDim2.new(1, 0, 0, (open and DropdownModuleL.AbsoluteContentSize.Y + 4 or 34))
             end
     
             DropdownOpen.MouseButton1Click:Connect(ToggleDropVis)
@@ -1350,7 +1334,7 @@ UIG.Parent = Open
     
             DropdownModuleL:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
               if not open then return end
-              DropdownModule.Size = UDim2.new(0, 428, 0, (DropdownModuleL.AbsoluteContentSize.Y + 4))
+              DropdownModule.Size = UDim2.new(1, 0, 0, (DropdownModuleL.AbsoluteContentSize.Y + 4))
             end)
             
             local funcs = {}
@@ -1362,13 +1346,13 @@ UIG.Parent = Open
               Option.Parent = DropdownModule
               Option.BackgroundColor3 = zyColor
               Option.BorderSizePixel = 0
-              Option.Position = UDim2.new(0, 0, 0.328125, 0)
-              Option.Size = UDim2.new(0, 428, 0, 26)
+              Option.Position = UDim2.new(0, 0, 0, 0)
+              Option.Size = UDim2.new(1, 0, 0, 24)
               Option.AutoButtonColor = false
               Option.Font = Enum.Font.Gotham
               Option.Text = option
               Option.TextColor3 = ALcolor
-              Option.TextSize = 14.000
+              Option.TextSize = 13.000
               
               OptionC.CornerRadius = UDim.new(0, 6)
               OptionC.Name = "OptionC"
