@@ -43,6 +43,7 @@ end
 
 local toggled = false
 
+-- # Switch Tabs # --
 local switchingTabs = false
 function switchTab(new)
   if switchingTabs then return end
@@ -72,9 +73,15 @@ function switchTab(new)
   switchingTabs = false
 end
 
+-- # Drag # --
 function drag(frame, hold)
-	if not hold then hold = frame end
-	local dragging, dragInput, dragStart, startPos
+	if not hold then
+		hold = frame
+	end
+	local dragging
+	local dragInput
+	local dragStart
+	local startPos
 
 	local function update(input)
 		local delta = input.Position - dragStart
@@ -83,42 +90,58 @@ function drag(frame, hold)
 
 	hold.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.MouseButton1 then
-			if input.Target and (input.Target:IsA("TextButton") or input.Target:IsA("ImageButton")) then return end
 			dragging = true
 			dragStart = input.Position
 			startPos = frame.Position
+
 			input.Changed:Connect(function()
-				if input.UserInputState == Enum.UserInputState.End then dragging = false end
+				if input.UserInputState == Enum.UserInputState.End then
+					dragging = false
+				end
 			end)
 		end
 	end)
 
 	frame.InputChanged:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseMovement then dragInput = input end
+		if input.UserInputType == Enum.UserInputType.MouseMovement then
+			dragInput = input
+		end
 	end)
 
 	services.UserInputService.InputChanged:Connect(function(input)
-		if input == dragInput and dragging then update(input) end
+		if input == dragInput and dragging then
+			update(input)
+		end
 	end)
 end
 
 function library.new(library, name, theme)
     for _, v in next, services.CoreGui:GetChildren() do
-        if v.Name == "frosty" then v:Destroy() end
+        if v.Name == "frosty" then
+          v:Destroy()
+        end
     end
-
-ALTransparency = 0.6
+-------------------------AL------------------------------
+ALTransparency = 0.35
 ALcolor = Color3.fromRGB(0,255,127)
-
-    MainColor = Color3.fromRGB(25, 25, 25)
-    Background = Color3.fromRGB(25, 25, 25)
-    zyColor = Color3.fromRGB(25, 25, 25)
-    beijingColor = Color3.fromRGB(25, 25, 25)
-
+-------------------------AL------------------------------
+if theme == 'dark' then
+    MainColor = Color3.fromRGB(22, 22, 26)
+    Background = Color3.fromRGB(22, 22, 26)
+    zyColor= Color3.fromRGB(22, 22, 26)
+    beijingColor = Color3.fromRGB(22, 22, 26)
+else
+    MainColor = Color3.fromRGB(22, 22, 26)
+    Background = Color3.fromRGB(22, 22, 26)
+    zyColor= Color3.fromRGB(22, 22, 26)
+    beijingColor = Color3.fromRGB(22, 22, 26)
+end
       local dogent = Instance.new("ScreenGui")
       local Main = Instance.new("Frame")
       local TabMain = Instance.new("Frame")
+      local MainC = Instance.new("UICorner")
       local SB = Instance.new("Frame")
+      local SBC = Instance.new("UICorner")
       local Side = Instance.new("Frame")
       local SideG = Instance.new("UIGradient")
       local TabBtns = Instance.new("ScrollingFrame")
@@ -126,12 +149,12 @@ ALcolor = Color3.fromRGB(0,255,127)
       local ScriptTitle = Instance.new("TextLabel")
       local SBG = Instance.new("UIGradient") 
       local Open = Instance.new("ImageButton")
-      local UIG = Instance.new("UIGradient")
+      local UIG=Instance.new("UIGradient")
       local DropShadowHolder = Instance.new("Frame")
       local DropShadow = Instance.new("ImageLabel")
       local UICornerMain = Instance.new("UICorner")
-      local UIGradient = Instance.new("UIGradient")
-      local UIGradientTitle = Instance.new("UIGradient")
+      local UIGradient=Instance.new("UIGradient")
+      local UIGradientTitle=Instance.new("UIGradient")
       local Frame = Instance.new("Frame")
       local UICorner = Instance.new("UICorner")
       local UICorner_2 = Instance.new("UICorner")
@@ -141,141 +164,156 @@ ALcolor = Color3.fromRGB(0,255,127)
       dogent.Name = "frosty"
       dogent.Parent = services.CoreGui
       
-      function UiDestroy() dogent:Destroy() end
+      function UiDestroy()
+          dogent:Destroy()
+      end
       
       function ToggleUILib()
-        if not ToggleUI then dogent.Enabled = false; ToggleUI = true
-        else ToggleUI = false; dogent.Enabled = true end
+        if not ToggleUI then
+            dogent.Enabled = false
+            ToggleUI = true
+        else
+            ToggleUI = false
+            dogent.Enabled = true
+        end
       end
-
-      -- ===== 主窗口：半透明 + 方正 + 彩虹边 =====
+      
       Main.Name = "Main"
       Main.Parent = dogent
       Main.AnchorPoint = Vector2.new(0.5, 0.5)
-      Main.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-      Main.BackgroundTransparency = 0.35   -- ★ 半透明背景
-      Main.BorderSizePixel = 0
+      Main.BackgroundColor3 = Background
+      Main.BorderColor3 = MainColor
       Main.Position = UDim2.new(0.5, 0, 0.5, 0)
-      Main.Size = UDim2.new(0, 424, 0, 254)
+      -- ★ 已改为 488 × 286
+      Main.Size = UDim2.new(0, 560, 0, 340)
       Main.ZIndex = 1
       Main.Active = true
-      Main.ClipsDescendants = false
+      Main.Draggable = true
+      Main.Transparency = 0
+      services.UserInputService.InputEnded:Connect(function(input)
+      if input.KeyCode == Enum.KeyCode.LeftControl then
+      if Main.Visible == true then
+      Main.Visible = false else
+      Main.Visible = true
+      end
+      end
+      end)
       drag(Main)
       
       UICornerMain.Parent = Main
-      UICornerMain.CornerRadius = UDim.new(0, 0)  -- ★ 方正
+      UICornerMain.CornerRadius = UDim.new(0,12)
+      
+      DropShadowHolder.Name = "DropShadowHolder"
+      DropShadowHolder.Parent = Main
+      DropShadowHolder.BackgroundTransparency = 1.000
+      DropShadowHolder.BorderSizePixel = 0
+      DropShadowHolder.Size = UDim2.new(1, 0, 1, 0)
+      DropShadowHolder.BorderColor3 = Color3.fromRGB(255,255,255)
+      DropShadowHolder.ZIndex = 0
 
-      -- ★ 动态彩虹边框
-      local RainbowStroke = Instance.new("UIStroke")
-      RainbowStroke.Name = "RainbowStroke"
-      RainbowStroke.Thickness = 3
-      RainbowStroke.Color = Color3.fromRGB(255, 255, 255)
-      RainbowStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-      RainbowStroke.Parent = Main
+      DropShadow.Name = "DropShadow"
+      DropShadow.Parent = DropShadowHolder
+      DropShadow.AnchorPoint = Vector2.new(0.5, 0.5)
+      DropShadow.BackgroundTransparency = 1.000
+      DropShadow.Position = UDim2.new(0.5, 0, 0.5, 0)
+      DropShadow.Size = UDim2.new(1, 10, 1, 10)
+      DropShadow.Image = "rbxassetid://135248895905422"
+      DropShadow.ImageColor3 = Color3.fromRGB(255,255,255)
+      DropShadow.SliceCenter = Rect.new(49, 49, 450, 450)
 
-      local RainbowGradient = Instance.new("UIGradient")
-      RainbowGradient.Color = ColorSequence.new{
-          ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 0)),
-          ColorSequenceKeypoint.new(0.17, Color3.fromRGB(255, 127, 0)),
-          ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 255, 0)),
-          ColorSequenceKeypoint.new(0.50, Color3.fromRGB(0, 255, 0)),
-          ColorSequenceKeypoint.new(0.67, Color3.fromRGB(0, 255, 255)),
-          ColorSequenceKeypoint.new(0.83, Color3.fromRGB(0, 0, 255)),
-          ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 0, 0))
-      }
-      RainbowGradient.Parent = RainbowStroke
+      UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(0.10, Color3.fromRGB(255, 127, 0)), ColorSequenceKeypoint.new(0.20, Color3.fromRGB(255, 255, 0)), ColorSequenceKeypoint.new(0.30, Color3.fromRGB(0, 255, 0)), ColorSequenceKeypoint.new(0.40, Color3.fromRGB(0, 255, 255)), ColorSequenceKeypoint.new(0.50, Color3.fromRGB(0, 0, 255)), ColorSequenceKeypoint.new(0.60, Color3.fromRGB(139, 0, 255)), ColorSequenceKeypoint.new(0.70, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(0.80, Color3.fromRGB(255, 127, 0)), ColorSequenceKeypoint.new(0.90, Color3.fromRGB(255, 255, 0)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(0, 255, 0))}
 
       local TweenService = game:GetService("TweenService")
-      local rainbowTween = TweenService:Create(RainbowGradient, TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.In, -1), {Rotation = 360})
-      rainbowTween:Play()
+      local tweeninfo = TweenInfo.new(7, Enum.EasingStyle.Linear, Enum.EasingDirection.In, -1)
+      local tween = TweenService:Create(UIGradient, tweeninfo, {Rotation = 360})
+      tween:Play()
 
-      -- ===== 顶部栏 + 左上角三个方正按钮 =====
-      local TopBar = Instance.new("Frame")
-      TopBar.Name = "TopBar"
-      TopBar.Parent = Main
-      TopBar.Size = UDim2.new(1, 0, 0, 28)
-      TopBar.Position = UDim2.new(0, 0, 0, 0)
-      TopBar.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
-      TopBar.BackgroundTransparency = 0.25
-      TopBar.BorderSizePixel = 0
-      TopBar.ZIndex = 10
-
-      local TopCorner = Instance.new("UICorner")
-      TopCorner.CornerRadius = UDim.new(0, 0)
-      TopCorner.Parent = TopBar
-
-      local function makeTopBtn(text, posX, bgColor, callback)
-          local btn = Instance.new("TextButton")
-          btn.Name = "TopBtn_" .. text
-          btn.Parent = TopBar
-          btn.Size = UDim2.new(0, 22, 0, 22)
-          btn.Position = UDim2.new(0, posX, 0, 3)
-          btn.BackgroundColor3 = bgColor
-          btn.BorderSizePixel = 0
-          btn.Text = text
-          btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-          btn.Font = Enum.Font.GothamBold
-          btn.TextSize = 14
-          btn.AutoButtonColor = false
-          btn.ZIndex = 20
-          local c = Instance.new("UICorner")
-          c.CornerRadius = UDim.new(0, 0)
-          c.Parent = btn
-          btn.MouseButton1Click:Connect(callback)
-          return btn
+      function toggleui()
+        toggled = not toggled
+        spawn(function()
+            if toggled then wait(0.3) end
+        end)
+        Tween(Main, {0.3, 'Sine', 'InOut'}, {
+            Size = UDim2.new(0, 560, 0, (toggled and 460 or 340))
+        })
       end
-
-      local isMaximized = false
-      local isMinimized = false
-      local defaultSize = UDim2.new(0, 424, 0, 254)
-      local defaultPos = UDim2.new(0.5, 0, 0.5, 0)
-
-      -- × 删除
-      makeTopBtn("×", 3, Color3.fromRGB(210, 45, 45), function()
-          dogent:Destroy()
-      end)
-
-      -- □ 扩大
-      makeTopBtn("□", 27, Color3.fromRGB(75, 75, 75), function()
-          if isMaximized then
-              Tween(Main, {0.2, 'Sine', 'InOut'}, {Size = defaultSize, Position = defaultPos})
-              isMaximized = false
-          else
-              Tween(Main, {0.2, 'Sine', 'InOut'}, {Size = UDim2.new(0, 560, 0, 340), Position = defaultPos})
-              isMaximized = true
-          end
-      end)
-
-      -- − 缩小
-      makeTopBtn("−", 51, Color3.fromRGB(75, 75, 75), function()
-          if isMinimized then
-              Main.Visible = true
-              Frame.Visible = false
-              isMinimized = false
-          else
-              Main.Visible = false
-              Frame.Visible = true
-              isMinimized = true
-          end
-      end)
-
-      -- 标题放到顶栏按钮右侧
+      
+      TabMain.Name = "TabMain"
+      TabMain.Parent = Main
+      TabMain.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
+      TabMain.BackgroundTransparency = 1.000
+      -- ★ 自适应右侧内容区
+      TabMain.Position = UDim2.new(0, 150, 0, 44)
+      TabMain.Size = UDim2.new(1, -150, 1, -44)
+      TabMain.Transparency = 0
+      
+      MainC.CornerRadius = UDim.new(0, 5.5)
+      MainC.Name = "MainC"
+      MainC.Parent = Frame
+      
+      SB.Name = "SB"
+      SB.Parent = Main
+      SB.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
+      SB.BorderColor3 = MainColor
+      -- ★ 自适应高度
+      SB.Size = UDim2.new(0, 10, 1, 0)
+      SB.Transparency = 1.0
+      
+      SBC.CornerRadius = UDim.new(0, 6)
+      SBC.Name = "SBC"
+      SBC.Parent = SB
+      
+      Side.Name = "Side"
+      Side.Parent = SB
+      Side.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
+      Side.BorderColor3 = Color3.fromRGB(139, 0, 255)
+      Side.BorderSizePixel = 0
+      Side.ClipsDescendants = true
+      Side.Position = UDim2.new(1, 0, 0, 0)
+      -- ★ 自适应高度
+      Side.Size = UDim2.new(0, 150, 1, 0)
+      Side.Transparency = 1.0
+      
+      SideG.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, zyColor), ColorSequenceKeypoint.new(1.00, zyColor)}
+      SideG.Rotation = 90
+      SideG.Name = "SideG"
+      SideG.Parent = Side
+      
+      TabBtns.Name = "TabBtns"
+      TabBtns.Parent = Side
+      TabBtns.Active = true
+      TabBtns.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
+      TabBtns.BackgroundTransparency = 1.000
+      TabBtns.BorderSizePixel = 0
+      -- ★ 自适应高度
+      TabBtns.Position = UDim2.new(0, 0, 0, 52)
+      TabBtns.Size = UDim2.new(0, 150, 1, -54)
+      TabBtns.CanvasSize = UDim2.new(0, 0, 1, 0)
+      TabBtns.ScrollBarThickness = 0
+      
+      TabBtnsL.Name = "TabBtnsL"
+      TabBtnsL.Parent = TabBtns
+      TabBtnsL.SortOrder = Enum.SortOrder.LayoutOrder
+      TabBtnsL.Padding = UDim.new(0, 12)
+      
       ScriptTitle.Name = "ScriptTitle"
-      ScriptTitle.Parent = TopBar
+      ScriptTitle.Parent = Side
+      ScriptTitle.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
       ScriptTitle.BackgroundTransparency = 1.000
-      ScriptTitle.Position = UDim2.new(0, 80, 0, 0)
-      ScriptTitle.Size = UDim2.new(1, -80, 0, 28)
+      ScriptTitle.Position = UDim2.new(0, 4, 0, 4)
+      ScriptTitle.Size = UDim2.new(1, -8, 0, 20)
       ScriptTitle.Font = Enum.Font.GothamSemibold
       ScriptTitle.Text = name
       ScriptTitle.TextColor3 = Color3.fromRGB(139, 0, 255)
       ScriptTitle.TextSize = 14.000
       ScriptTitle.TextScaled = true
       ScriptTitle.TextXAlignment = Enum.TextXAlignment.Left
-      ScriptTitle.ZIndex = 15
-
+      
       UIGradientTitle.Parent = ScriptTitle
+     
       local function NPLHKB_fake_script() 
         local script = Instance.new('LocalScript', ScriptTitle)
+     
         local button = script.Parent
         local gradient = button.UIGradient
         local ts = game:GetService("TweenService")
@@ -313,21 +351,24 @@ ALcolor = Color3.fromRGB(0,255,127)
                     kpt(0.5, list[#list]), 
                     kpt(1, list[1]) 
                 })
-                counter = 1; status = "up" 
+                counter = 1
+                status = "up" 
             elseif counter == #list and status == "down" then 
                 gradient.Color = s({
                     kpt(0, gradient.Color.Keypoints[1].Value),
                     kpt(0.5, list[1]),
                     kpt(1, list[2])
                 })
-                counter = 2; status = "up"
+                counter = 2
+                status = "up"
             elseif counter <= #list - 2 and status == "down" then 
                 gradient.Color = s({
                     kpt(0, gradient.Color.Keypoints[1].Value),
                     kpt(0.5, list[counter + 1]), 
                     kpt(1, list[counter + 2])
                 })
-                counter = counter + 2; status = "up"
+                counter = counter + 2
+                status = "up"
             end
             create:Play()
             create.Completed:Wait()
@@ -339,132 +380,68 @@ ALcolor = Color3.fromRGB(0,255,127)
                     kpt(0.5, list[#list]), 
                     kpt(1, gradient.Color.Keypoints[3].Value)
                 })
-                counter = 1; status = "down"
+                counter = 1
+                status = "down"
             elseif counter == #list and status == "up" then
                 gradient.Color = s({
                     kpt(0, list[2]),
                     kpt(0.5, list[1]), 
                     kpt(1, gradient.Color.Keypoints[3].Value)
                 })
-                counter = 2; status = "down"
+                counter = 2
+                status = "down"
             elseif counter <= #list - 2 and status == "up" then
                 gradient.Color = s({
                     kpt(0, list[counter + 2]), 
                     kpt(0.5, list[counter + 1]), 
                     kpt(1, gradient.Color.Keypoints[3].Value) 	
                 })
-                counter = counter + 2; status = "down"
+                counter = counter + 2
+                status = "down"
             end
             animate()
         end
         animate()
+     
     end
     coroutine.wrap(NPLHKB_fake_script)()
-
-      DropShadowHolder.Name = "DropShadowHolder"
-      DropShadowHolder.Parent = Main
-      DropShadowHolder.BackgroundTransparency = 1.000
-      DropShadowHolder.BorderSizePixel = 0
-      DropShadowHolder.Size = UDim2.new(1, 0, 1, 0)
-      DropShadowHolder.ZIndex = 0
-
-      DropShadow.Name = "DropShadow"
-      DropShadow.Parent = DropShadowHolder
-      DropShadow.AnchorPoint = Vector2.new(0.5, 0.5)
-      DropShadow.BackgroundTransparency = 1.000
-      DropShadow.Position = UDim2.new(0.5, 0, 0.5, 0)
-      DropShadow.Size = UDim2.new(1, 10, 1, 10)
-      DropShadow.Image = "rbxassetid://135248895905422"
-      DropShadow.ImageColor3 = Color3.fromRGB(255,255,255)
-      DropShadow.SliceCenter = Rect.new(49, 49, 450, 450)
-
-      UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(0.10, Color3.fromRGB(255, 127, 0)), ColorSequenceKeypoint.new(0.20, Color3.fromRGB(255, 255, 0)), ColorSequenceKeypoint.new(0.30, Color3.fromRGB(0, 255, 0)), ColorSequenceKeypoint.new(0.40, Color3.fromRGB(0, 255, 255)), ColorSequenceKeypoint.new(0.50, Color3.fromRGB(0, 0, 255)), ColorSequenceKeypoint.new(0.60, Color3.fromRGB(139, 0, 255)), ColorSequenceKeypoint.new(0.70, Color3.fromRGB(255, 0, 0)), ColorSequenceKeypoint.new(0.80, Color3.fromRGB(255, 127, 0)), ColorSequenceKeypoint.new(0.90, Color3.fromRGB(255, 255, 0)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(0, 255, 0))}
-
-      local tweeninfo = TweenInfo.new(7, Enum.EasingStyle.Linear, Enum.EasingDirection.In, -1)
-      local tween = TweenService:Create(UIGradient, tweeninfo, {Rotation = 360})
-      tween:Play()
-
-      function toggleui()
-        toggled = not toggled
-        spawn(function() if toggled then wait(0.3) end end)
-        Tween(Main, {0.3, 'Sine', 'InOut'}, {
-            Size = UDim2.new(0, 424, 0, (toggled and 350 or 254))
-        })
-      end
       
-      -- ===== 右侧内容区 =====
-      TabMain.Name = "TabMain"
-      TabMain.Parent = Main
-      TabMain.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-      TabMain.BackgroundTransparency = 0.65
-      TabMain.BorderSizePixel = 0
-      TabMain.Position = UDim2.new(0, 118, 0, 28)
-      TabMain.Size = UDim2.new(1, -118, 1, -28)
-      
-      -- ===== 左侧条 + 侧边栏 =====
-      SB.Name = "SB"
-      SB.Parent = Main
-      SB.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
-      SB.BackgroundTransparency = 0.25
-      SB.BorderSizePixel = 0
-      SB.Position = UDim2.new(0, 0, 0, 28)
-      SB.Size = UDim2.new(0, 8, 1, -28)
-      
-      local SBC = Instance.new("UICorner")
-      SBC.CornerRadius = UDim.new(0, 0)
-      SBC.Parent = SB
-      
-      Side.Name = "Side"
-      Side.Parent = SB
-      Side.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-      Side.BackgroundTransparency = 0.3   -- ★ 半透明侧栏
-      Side.BorderSizePixel = 0
-      Side.ClipsDescendants = true
-      Side.Position = UDim2.new(1, 0, 0, 0)
-      Side.Size = UDim2.new(0, 110, 1, 0)
-      
-      SideG.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, zyColor), ColorSequenceKeypoint.new(1.00, zyColor)}
-      SideG.Rotation = 90
-      SideG.Parent = Side
-      
-      TabBtns.Name = "TabBtns"
-      TabBtns.Parent = Side
-      TabBtns.Active = true
-      TabBtns.BackgroundTransparency = 1.000
-      TabBtns.BorderSizePixel = 0
-      TabBtns.Position = UDim2.new(0, 0, 0, 0)
-      TabBtns.Size = UDim2.new(0, 110, 1, 0)
-      TabBtns.CanvasSize = UDim2.new(0, 0, 1, 0)
-      TabBtns.ScrollBarThickness = 0
-      
-      TabBtnsL.Name = "TabBtnsL"
-      TabBtnsL.Parent = TabBtns
-      TabBtnsL.SortOrder = Enum.SortOrder.LayoutOrder
-      TabBtnsL.Padding = UDim.new(0, 10)
-
+      SBG.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, zyColor), ColorSequenceKeypoint.new(1.00, zyColor)}
+      SBG.Rotation = 90
+      SBG.Name = "SBG"
+      SBG.Parent = SB
+    
       TabBtnsL:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
         TabBtns.CanvasSize = UDim2.new(0, 0, 0, TabBtnsL.AbsoluteContentSize.Y + 18)
       end)
 
-      -- ===== 悬浮开关按钮 =====
-      Frame.Parent = dogent
-      Frame.BackgroundTransparency = 1.000
-      Frame.Position = UDim2.new(0.008, 0, 0.311, 0)
-      Frame.Size = UDim2.new(0, 50, 0, 50)
-      UICorner.CornerRadius = UDim.new(0, 0)
-      UICorner.Parent = Frame
+Frame.Parent = dogent
+Frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Frame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+Frame.BorderSizePixel = 0
+Frame.Position = UDim2.new(0.00829315186, 0, 0.31107837, 0)
+Frame.Size = UDim2.new(0, 50, 0, 50)
+Frame.BackgroundTransparency = 1.000
 
-      Open.Parent = Frame
-      Open.BackgroundTransparency = 1
-      Open.Size = UDim2.new(0, 50, 0, 50)
-      Open.Active = true
-      Open.Image = "rbxassetid://105163234296672"
-      Open.MouseButton1Click:Connect(function()
-        Main.Visible = not Main.Visible
-      end)
-      UICorner_2.CornerRadius = UDim.new(0, 0)
-      UICorner_2.Parent = Open
-      UIG.Parent = Open
+UICorner.CornerRadius = UDim.new(0, 90)
+UICorner.Parent = Frame
+
+Open.Parent = Frame
+Open.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Open.BorderColor3 = Color3.fromRGB(0, 0, 0)
+Open.BorderSizePixel = 0
+Open.Size = UDim2.new(0, 50, 0, 50)
+Open.Active = true
+Open.Draggable = true
+Open.Image = "rbxassetid://105163234296672"
+Open.MouseButton1Click:Connect(function()
+  Main.Visible = not Main.Visible
+  Open.Image = Main.Visible and "rbxassetid://126200447556269" or "rbxassetid://126200447556269"
+end)
+
+UICorner_2.CornerRadius = UDim.new(0, 90)
+UICorner_2.Parent = Open
+UIG.Parent = Open
       
       local window = {}
       function window.Tab(window, name, icon)
@@ -477,8 +454,8 @@ ALcolor = Color3.fromRGB(0,255,127)
         Tab.Name = "Tab"
         Tab.Parent = TabMain
         Tab.Active = true
+        Tab.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
         Tab.BackgroundTransparency = 1.000
-        Tab.BorderSizePixel = 0
         Tab.Size = UDim2.new(1, 0, 1, 0)
         Tab.ScrollBarThickness = 2
         Tab.Visible = false
@@ -493,6 +470,7 @@ ALcolor = Color3.fromRGB(0,255,127)
         
         TabText.Name = "TabText"
         TabText.Parent = TabIco
+        TabText.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
         TabText.BackgroundTransparency = 1.000
         TabText.Position = UDim2.new(1.41666663, 0, 0, 0)
         TabText.Size = UDim2.new(0, 76, 0, 24)
@@ -505,11 +483,15 @@ ALcolor = Color3.fromRGB(0,255,127)
         
         TabBtn.Name = "TabBtn"
         TabBtn.Parent = TabIco
+        TabBtn.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
         TabBtn.BackgroundTransparency = 1.000
         TabBtn.BorderSizePixel = 0
-        TabBtn.Size = UDim2.new(0, 110, 0, 24)
+        TabBtn.Size = UDim2.new(0, 150, 0, 24)
         TabBtn.AutoButtonColor = false
+        TabBtn.Font = Enum.Font.SourceSans
         TabBtn.Text = ""
+        TabBtn.TextColor3 = Color3.fromRGB(0, 0, 0)
+        TabBtn.TextSize = 14.000
         
         TabL.Name = "TabL"
         TabL.Parent = Tab
@@ -517,8 +499,10 @@ ALcolor = Color3.fromRGB(0,255,127)
         TabL.Padding = UDim.new(0, 4)  
     
         TabBtn.MouseButton1Click:Connect(function()
-            spawn(function() Ripple(TabBtn) end)
-            switchTab({TabIco, Tab})
+            spawn(function()
+                Ripple(TabBtn)
+            end)
+          switchTab({TabIco, Tab})
         end)
     
         if library.currentTab == nil then switchTab({TabIco, Tab}) end
@@ -526,10 +510,16 @@ ALcolor = Color3.fromRGB(0,255,127)
         TabL:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
           Tab.CanvasSize = UDim2.new(0, 0, 0, TabL.AbsoluteContentSize.Y + 8)
         end)
+------------------------------------------------------AL.King -------------------------------------------------------
+    local sound = Instance.new("Sound")
+    sound.SoundId = "rbxassetid://6797864253"
+    sound.Parent = game.Workspace
+    sound:Play()
 
         local tab = {}
         function tab.section(tab, name, TabVal)
           local Section = Instance.new("Frame")
+          local SectionC = Instance.new("UICorner")
           local SectionText = Instance.new("TextLabel")
           local SectionOpen = Instance.new("ImageLabel")
           local SectionOpened = Instance.new("ImageLabel")
@@ -539,27 +529,33 @@ ALcolor = Color3.fromRGB(0,255,127)
     
           Section.Name = "Section"
           Section.Parent = Tab
-          Section.BackgroundTransparency = 1.000
+          Section.BackgroundColor3 = Color3.fromRGB(36, 36, 42)
+          Section.BackgroundTransparency = 0
           Section.BorderSizePixel = 0
           Section.ClipsDescendants = true
-          Section.Size = UDim2.new(1, -8, 0, 32)
+          Section.Size = UDim2.new(1, -8, 0, 34)
+          
+          SectionC.CornerRadius = UDim.new(0, 6)
+          SectionC.Name = "SectionC"
+          SectionC.Parent = Section
           
           SectionText.Name = "SectionText"
           SectionText.Parent = Section
+          SectionText.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
           SectionText.BackgroundTransparency = 1.000
           SectionText.Position = UDim2.new(0, 34, 0, 0)
-          SectionText.Size = UDim2.new(1, -40, 0, 32)
+          SectionText.Size = UDim2.new(1, -40, 0, 34)
           SectionText.Font = Enum.Font.GothamSemibold
           SectionText.Text = name
           SectionText.TextColor3 = ALcolor
-          SectionText.TextSize = 14.000
+          SectionText.TextSize = 15.000
           SectionText.TextXAlignment = Enum.TextXAlignment.Left
           
           SectionOpen.Name = "SectionOpen"
           SectionOpen.Parent = SectionText
           SectionOpen.BackgroundTransparency = 1
           SectionOpen.BorderSizePixel = 0
-          SectionOpen.Position = UDim2.new(0, -28, 0, 3)
+          SectionOpen.Position = UDim2.new(0, -28, 0, 4)
           SectionOpen.Size = UDim2.new(0, 26, 0, 26)
           SectionOpen.Image = "rbxassetid://16060333448"
           
@@ -579,9 +575,10 @@ ALcolor = Color3.fromRGB(0,255,127)
           
           Objs.Name = "Objs"
           Objs.Parent = Section
+          Objs.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
           Objs.BackgroundTransparency = 1
           Objs.BorderSizePixel = 0
-          Objs.Position = UDim2.new(0, 6, 0, 32)
+          Objs.Position = UDim2.new(0, 6, 0, 34)
           Objs.Size = UDim2.new(1, -12, 0, 0)
     
           ObjsL.Name = "ObjsL"
@@ -591,53 +588,61 @@ ALcolor = Color3.fromRGB(0,255,127)
           
           local open = TabVal
           if TabVal ~= false then
-            Section.Size = UDim2.new(1, -8, 0, open and 32 + ObjsL.AbsoluteContentSize.Y + 8 or 32)
+            Section.Size = UDim2.new(1, -8, 0, open and 34 + ObjsL.AbsoluteContentSize.Y + 8 or 34)
             SectionOpened.ImageTransparency = (open and 0 or 1)
             SectionOpen.ImageTransparency = (open and 1 or 0)
           end
           
           SectionToggle.MouseButton1Click:Connect(function()
             open = not open
-            Section.Size = UDim2.new(1, -8, 0, open and 32 + ObjsL.AbsoluteContentSize.Y + 8 or 32)
+            Section.Size = UDim2.new(1, -8, 0, open and 34 + ObjsL.AbsoluteContentSize.Y + 8 or 34)
             SectionOpened.ImageTransparency = (open and 0 or 1)
             SectionOpen.ImageTransparency = (open and 1 or 0)
           end)
     
           ObjsL:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
             if not open then return end
-            Section.Size = UDim2.new(1, -8, 0, 32 + ObjsL.AbsoluteContentSize.Y + 8)
+            Section.Size = UDim2.new(1, -8, 0, 34 + ObjsL.AbsoluteContentSize.Y + 8)
           end)
     
           local section = {}
           function section.Button(section, text, callback)
             local callback = callback or function() end
+    
             local BtnModule = Instance.new("Frame")
             local Btn = Instance.new("TextButton")
             local BtnC = Instance.new("UICorner")    
             
             BtnModule.Name = "BtnModule"
             BtnModule.Parent = Objs
+            BtnModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             BtnModule.BackgroundTransparency = 1.000
-            BtnModule.Size = UDim2.new(1, 0, 0, 32)
+            BtnModule.BorderSizePixel = 0
+            BtnModule.Position = UDim2.new(0, 0, 0, 0)
+            BtnModule.Size = UDim2.new(1, 0, 0, 34)
+            BtnModule.Transparency = 0.75
             
             Btn.Name = "Btn"
             Btn.Parent = BtnModule
             Btn.BackgroundColor3 = zyColor
             Btn.BorderSizePixel = 0
-            Btn.Size = UDim2.new(1, 0, 0, 32)
+            Btn.Size = UDim2.new(1, 0, 0, 34)
             Btn.AutoButtonColor = false
             Btn.Font = Enum.Font.GothamSemibold
             Btn.Text = "   " .. text
             Btn.TextColor3 = ALcolor
-            Btn.TextSize = 13.000
+            Btn.TextSize = 14.000
             Btn.TextXAlignment = Enum.TextXAlignment.Left
             Btn.BackgroundTransparency = ALTransparency
             
-            BtnC.CornerRadius = UDim.new(0, 0)
+            BtnC.CornerRadius = UDim.new(0, 6)
+            BtnC.Name = "BtnC"
             BtnC.Parent = Btn
     
             Btn.MouseButton1Click:Connect(function()
-                spawn(function() Ripple(Btn) end)
+                spawn(function()
+                    Ripple(Btn)
+                end)
                 spawn(callback)
             end)
           end
@@ -645,8 +650,14 @@ ALcolor = Color3.fromRGB(0,255,127)
           function section:Label(text)
             local LabelModule = Instance.new("Frame")
             local TextLabel = Instance.new("TextLabel")
+            local LabelC = Instance.new("UICorner")
+            
+            LabelModule.Name = "LabelModule"
             LabelModule.Parent = Objs
+            LabelModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             LabelModule.BackgroundTransparency = 1.000
+            LabelModule.BorderSizePixel = 0
+            LabelModule.Position = UDim2.new(0, 0, 0, 0)
             LabelModule.Size = UDim2.new(1, 0, 0, 20)
             TextLabel.Parent = LabelModule
             TextLabel.BackgroundColor3 = zyColor
@@ -655,13 +666,20 @@ ALcolor = Color3.fromRGB(0,255,127)
             TextLabel.Text = text
             TextLabel.TextColor3 = ALcolor
             TextLabel.BackgroundTransparency = ALTransparency
-            TextLabel.TextSize = 12.000
+            TextLabel.TextSize = 13.000
+    
+            LabelC.CornerRadius = UDim.new(0, 6)
+            LabelC.Name = "LabelC"
+            LabelC.Parent = TextLabel
             return TextLabel
           end
     
           function section.Toggle(section, text, flag, enabled, callback)
             local callback = callback or function() end
             local enabled = enabled or false
+            assert(text, "No text provided")
+            assert(flag, "No flag provided")
+    
             library.flags[flag] = enabled
     
             local ToggleModule = Instance.new("Frame")
@@ -672,189 +690,423 @@ ALcolor = Color3.fromRGB(0,255,127)
             local ToggleSwitchC = Instance.new("UICorner")
             local ToggleDisableC = Instance.new("UICorner")
             
+            ToggleModule.Name = "ToggleModule"
             ToggleModule.Parent = Objs
+            ToggleModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             ToggleModule.BackgroundTransparency = 1.000
-            ToggleModule.Size = UDim2.new(1, 0, 0, 32)
+            ToggleModule.BorderSizePixel = 0
+            ToggleModule.Position = UDim2.new(0, 0, 0, 0)
+            ToggleModule.Size = UDim2.new(1, 0, 0, 34)
             
+            ToggleBtn.Name = "ToggleBtn"
             ToggleBtn.Parent = ToggleModule
             ToggleBtn.BackgroundColor3 = zyColor
             ToggleBtn.BackgroundTransparency = ALTransparency
             ToggleBtn.BorderSizePixel = 0
-            ToggleBtn.Size = UDim2.new(1, 0, 0, 32)
+            ToggleBtn.Size = UDim2.new(1, 0, 0, 34)
             ToggleBtn.AutoButtonColor = false
             ToggleBtn.Font = Enum.Font.GothamSemibold
             ToggleBtn.Text = "   " .. text
             ToggleBtn.TextColor3 = ALcolor
-            ToggleBtn.TextSize = 13.000
+            ToggleBtn.TextSize = 14.000
             ToggleBtn.TextXAlignment = Enum.TextXAlignment.Left
-            ToggleBtnC.CornerRadius = UDim.new(0, 0)
+            
+            ToggleBtnC.CornerRadius = UDim.new(0, 6)
+            ToggleBtnC.Name = "ToggleBtnC"
             ToggleBtnC.Parent = ToggleBtn
             
+            ToggleDisable.Name = "ToggleDisable"
             ToggleDisable.Parent = ToggleBtn
             ToggleDisable.BackgroundColor3 = Background
             ToggleDisable.BackgroundTransparency = 0.5
             ToggleDisable.BorderSizePixel = 0
             ToggleDisable.AnchorPoint = Vector2.new(1, 0.5)
-            ToggleDisable.Position = UDim2.new(1, -6, 0.5, 0)
-            ToggleDisable.Size = UDim2.new(0, 34, 0, 18)
+            ToggleDisable.Position = UDim2.new(1, -8, 0.5, 0)
+            ToggleDisable.Size = UDim2.new(0, 36, 0, 20)
             
+            ToggleSwitch.Name = "ToggleSwitch"
             ToggleSwitch.Parent = ToggleDisable
             ToggleSwitch.BackgroundColor3 = beijingColor
-            ToggleSwitch.Size = UDim2.new(0, 20, 0, 18)
-            ToggleSwitchC.CornerRadius = UDim.new(0, 0)
+            ToggleSwitch.Size = UDim2.new(0, 22, 0, 20)
+            
+            ToggleSwitchC.CornerRadius = UDim.new(0, 6)
+            ToggleSwitchC.Name = "ToggleSwitchC"
             ToggleSwitchC.Parent = ToggleSwitch
-            ToggleDisableC.CornerRadius = UDim.new(0, 0)
+            
+            ToggleDisableC.CornerRadius = UDim.new(0, 6)
+            ToggleDisableC.Name = "ToggleDisableC"
             ToggleDisableC.Parent = ToggleDisable        
     
             local funcs = {
               SetState = function(self, state)
                 if state == nil then state = not library.flags[flag] end
                 if library.flags[flag] == state then return end
-                TweenService:Create(ToggleSwitch, TweenInfo.new(0.2), {Position = UDim2.new(0, (state and ToggleSwitch.Size.X.Offset / 2 or 0), 0, 0), BackgroundColor3 = (state and Color3.fromRGB(139, 0, 255) or beijingColor)}):Play()
+                services.TweenService:Create(ToggleSwitch, TweenInfo.new(0.2), {Position = UDim2.new(0, (state and ToggleSwitch.Size.X.Offset / 2 or 0), 0, 0), BackgroundColor3 = (state and ALcolor or beijingColor)}):Play()
                 library.flags[flag] = state
                 callback(state)
               end,
               Module = ToggleModule
             }
-            if enabled == true then funcs:SetState(true) end
-            ToggleBtn.MouseButton1Click:Connect(function() funcs:SetState() end)
+            
+            if enabled == true then
+                funcs:SetState(true)
+            end
+    
+            ToggleBtn.MouseButton1Click:Connect(function()
+              funcs:SetState()
+            end)
             return funcs
+          end
+    
+          function section.Keybind(section, text, default, callback)
+            local callback = callback or function() end
+            assert(text, "No text provided")
+            assert(default, "No default key provided")
+    
+            local default = (typeof(default) == "string" and Enum.KeyCode[default] or default)
+            local banned = {
+              Return = true;
+              Space = true;
+              Tab = true;
+              Backquote = true;
+              CapsLock = true;
+              Escape = true;
+              Unknown = true;
+            }
+            local shortNames = {
+              RightControl = 'Right Ctrl',
+              LeftControl = 'Left Ctrl',
+              LeftShift = 'Left Shift',
+              RightShift = 'Right Shift',
+              Semicolon = ";",
+              Quote = '"',
+              LeftBracket = '[',
+              RightBracket = ']',
+              Equals = '=',
+              Minus = '-',
+              RightAlt = 'Right Alt',
+              LeftAlt = 'Left Alt'
+            }
+    
+            local bindKey = default
+            local keyTxt = (default and (shortNames[default.Name] or default.Name) or "None")
+    
+            local KeybindModule = Instance.new("Frame")
+            local KeybindBtn = Instance.new("TextButton")
+            local KeybindBtnC = Instance.new("UICorner")
+            local KeybindValue = Instance.new("TextButton")
+            local KeybindValueC = Instance.new("UICorner")
+            local KeybindL = Instance.new("UIListLayout")
+            local UIPadding = Instance.new("UIPadding")
+    
+            KeybindModule.Name = "KeybindModule"
+            KeybindModule.Parent = Objs
+            KeybindModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
+            KeybindModule.BackgroundTransparency = 1.000
+            KeybindModule.BorderSizePixel = 0
+            KeybindModule.Position = UDim2.new(0, 0, 0, 0)
+            KeybindModule.Size = UDim2.new(1, 0, 0, 34)
+            
+            KeybindBtn.Name = "KeybindBtn"
+            KeybindBtn.Parent = KeybindModule
+            KeybindBtn.BackgroundColor3 = zyColor
+            KeybindBtn.BackgroundTransparency = ALTransparency
+            KeybindBtn.BorderSizePixel = 0
+            KeybindBtn.Size = UDim2.new(1, 0, 0, 34)
+            KeybindBtn.AutoButtonColor = false
+            KeybindBtn.Font = Enum.Font.GothamSemibold
+            KeybindBtn.Text = "   " .. text
+            KeybindBtn.TextColor3 = ALcolor
+            KeybindBtn.TextSize = 14.000
+            KeybindBtn.TextXAlignment = Enum.TextXAlignment.Left
+            
+            KeybindBtnC.CornerRadius = UDim.new(0, 6)
+            KeybindBtnC.Name = "KeybindBtnC"
+            KeybindBtnC.Parent = KeybindBtn
+            
+            KeybindValue.Name = "KeybindValue"
+            KeybindValue.Parent = KeybindBtn
+            KeybindValue.BackgroundColor3 = Background
+            KeybindValue.BorderSizePixel = 0
+            KeybindValue.Size = UDim2.new(0, 70, 0, 24)
+            KeybindValue.AutoButtonColor = false
+            KeybindValue.Font = Enum.Font.Gotham
+            KeybindValue.Text = keyTxt
+            KeybindValue.TextColor3 = Color3.fromRGB(139, 0, 255)
+            KeybindValue.TextSize = 13.000
+            
+            KeybindValueC.CornerRadius = UDim.new(0, 6)
+            KeybindValueC.Name = "KeybindValueC"
+            KeybindValueC.Parent = KeybindValue
+            
+            KeybindL.Name = "KeybindL"
+            KeybindL.Parent = KeybindBtn
+            KeybindL.HorizontalAlignment = Enum.HorizontalAlignment.Right
+            KeybindL.SortOrder = Enum.SortOrder.LayoutOrder
+            KeybindL.VerticalAlignment = Enum.VerticalAlignment.Center
+            
+            UIPadding.Parent = KeybindBtn
+            UIPadding.PaddingRight = UDim.new(0, 6)   
+            
+            services.UserInputService.InputBegan:Connect(function(inp, gpe)
+              if gpe then return end
+              if inp.UserInputType ~= Enum.UserInputType.Keyboard then return end
+              if inp.KeyCode ~= bindKey then return end
+              callback(bindKey.Name)
+            end)
+            
+            KeybindValue.MouseButton1Click:Connect(function()
+              KeybindValue.Text = "..."
+              wait()
+              local key, uwu = services.UserInputService.InputEnded:Wait()
+              local keyName = tostring(key.KeyCode.Name)
+              if key.UserInputType ~= Enum.UserInputType.Keyboard then
+                KeybindValue.Text = keyTxt
+                return
+              end
+              if banned[keyName] then
+                KeybindValue.Text = keyTxt
+                return
+              end
+              wait()
+              bindKey = Enum.KeyCode[keyName]
+              KeybindValue.Text = shortNames[keyName] or keyName
+            end)
+    
+            KeybindValue:GetPropertyChangedSignal("TextBounds"):Connect(function()
+              KeybindValue.Size = UDim2.new(0, KeybindValue.TextBounds.X + 20, 0, 24)
+            end)
+            KeybindValue.Size = UDim2.new(0, KeybindValue.TextBounds.X + 20, 0, 24)
           end
     
           function section.Textbox(section, text, flag, default, callback)
             local callback = callback or function() end
+            assert(text, "No text provided")
+            assert(flag, "No flag provided")
+            assert(default, "No default text provided")
+    
             library.flags[flag] = default
+    
             local TextboxModule = Instance.new("Frame")
             local TextboxBack = Instance.new("TextButton")
+            local TextboxBackC = Instance.new("UICorner")
             local BoxBG = Instance.new("TextButton")
+            local BoxBGC = Instance.new("UICorner")
             local TextBox = Instance.new("TextBox")
+            local TextboxBackL = Instance.new("UIListLayout")
+            local TextboxBackP = Instance.new("UIPadding")  
     
+            TextboxModule.Name = "TextboxModule"
             TextboxModule.Parent = Objs
+            TextboxModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             TextboxModule.BackgroundTransparency = 1.000
-            TextboxModule.Size = UDim2.new(1, 0, 0, 32)
+            TextboxModule.BorderSizePixel = 0
+            TextboxModule.Position = UDim2.new(0, 0, 0, 0)
+            TextboxModule.Size = UDim2.new(1, 0, 0, 34)
             
+            TextboxBack.Name = "TextboxBack"
             TextboxBack.Parent = TextboxModule
             TextboxBack.BackgroundColor3 = zyColor
             TextboxBack.BackgroundTransparency = ALTransparency
             TextboxBack.BorderSizePixel = 0
-            TextboxBack.Size = UDim2.new(1, 0, 0, 32)
+            TextboxBack.Size = UDim2.new(1, 0, 0, 34)
             TextboxBack.AutoButtonColor = false
             TextboxBack.Font = Enum.Font.GothamSemibold
             TextboxBack.Text = "   " .. text
             TextboxBack.TextColor3 = ALcolor
-            TextboxBack.TextSize = 13.000
+            TextboxBack.TextSize = 14.000
             TextboxBack.TextXAlignment = Enum.TextXAlignment.Left
             
+            TextboxBackC.CornerRadius = UDim.new(0, 6)
+            TextboxBackC.Name = "TextboxBackC"
+            TextboxBackC.Parent = TextboxBack
+            
+            BoxBG.Name = "BoxBG"
             BoxBG.Parent = TextboxBack
             BoxBG.BackgroundColor3 = Background
             BoxBG.BorderSizePixel = 0
-            BoxBG.AnchorPoint = Vector2.new(1, 0.5)
-            BoxBG.Position = UDim2.new(1, -6, 0.5, 0)
-            BoxBG.Size = UDim2.new(0, 72, 0, 22)
+            BoxBG.Size = UDim2.new(0, 80, 0, 24)
             BoxBG.AutoButtonColor = false
+            BoxBG.Font = Enum.Font.Gotham
+            BoxBG.Text = ""
+            BoxBG.TextColor3 = Color3.fromRGB(139, 0, 255)
+            BoxBG.TextSize = 13.000
+            
+            BoxBGC.CornerRadius = UDim.new(0, 6)
+            BoxBGC.Name = "BoxBGC"
+            BoxBGC.Parent = BoxBG
             
             TextBox.Parent = BoxBG
+            TextBox.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             TextBox.BackgroundTransparency = 1.000
             TextBox.BorderSizePixel = 0
             TextBox.Size = UDim2.new(1, 0, 1, 0)
             TextBox.Font = Enum.Font.Gotham
             TextBox.Text = default
             TextBox.TextColor3 = Color3.fromRGB(139, 0, 255)
-            TextBox.TextSize = 12.000
+            TextBox.TextSize = 13.000
+            
+            TextboxBackL.Name = "TextboxBackL"
+            TextboxBackL.Parent = TextboxBack
+            TextboxBackL.HorizontalAlignment = Enum.HorizontalAlignment.Right
+            TextboxBackL.SortOrder = Enum.SortOrder.LayoutOrder
+            TextboxBackL.VerticalAlignment = Enum.VerticalAlignment.Center
+            
+            TextboxBackP.Name = "TextboxBackP"
+            TextboxBackP.Parent = TextboxBack
+            TextboxBackP.PaddingRight = UDim.new(0, 6)
     
             TextBox.FocusLost:Connect(function()
-              if TextBox.Text == "" then TextBox.Text = default end
+              if TextBox.Text == "" then
+                TextBox.Text = default
+              end
               library.flags[flag] = TextBox.Text
               callback(TextBox.Text)
             end)
+    
+            TextBox:GetPropertyChangedSignal("TextBounds"):Connect(function()
+              BoxBG.Size = UDim2.new(0, TextBox.TextBounds.X + 20, 0, 24)
+            end)
+            BoxBG.Size = UDim2.new(0, TextBox.TextBounds.X + 20, 0, 24)
           end
     
           function section.Slider(section, text, flag, default, min, max, precise, callback)
             local callback = callback or function() end
-            min = min or 1; max = max or 10; default = default or min
+            local min = min or 1
+            local max = max or 10
+            local default = default or min
+            local precise = precise or false
+    
             library.flags[flag] = default
+    
+            assert(text, "No text provided")
+            assert(flag, "No flag provided")
+            assert(default, "No default value provided")
+            
             local SliderModule = Instance.new("Frame")
             local SliderBack = Instance.new("TextButton")
+            local SliderBackC = Instance.new("UICorner")
             local SliderBar = Instance.new("Frame")
+            local SliderBarC = Instance.new("UICorner")
             local SliderPart = Instance.new("Frame")
+            local SliderPartC = Instance.new("UICorner")
             local SliderValBG = Instance.new("TextButton")
+            local SliderValBGC = Instance.new("UICorner")
             local SliderValue = Instance.new("TextBox")
             local MinSlider = Instance.new("TextButton")
             local AddSlider = Instance.new("TextButton")   
             
+            SliderModule.Name = "SliderModule"
             SliderModule.Parent = Objs
+            SliderModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             SliderModule.BackgroundTransparency = 1.000
-            SliderModule.Size = UDim2.new(1, 0, 0, 32)
+            SliderModule.BorderSizePixel = 0
+            SliderModule.Position = UDim2.new(0, 0, 0, 0)
+            SliderModule.Size = UDim2.new(1, 0, 0, 34)
             
+            SliderBack.Name = "SliderBack"
             SliderBack.Parent = SliderModule
             SliderBack.BackgroundColor3 = zyColor
             SliderBack.BackgroundTransparency = ALTransparency
             SliderBack.BorderSizePixel = 0
-            SliderBack.Size = UDim2.new(1, 0, 0, 32)
+            SliderBack.Size = UDim2.new(1, 0, 0, 34)
             SliderBack.AutoButtonColor = false
             SliderBack.Font = Enum.Font.GothamSemibold
             SliderBack.Text = "   " .. text
             SliderBack.TextColor3 = ALcolor
-            SliderBack.TextSize = 13.000
+            SliderBack.TextSize = 14.000
             SliderBack.TextXAlignment = Enum.TextXAlignment.Left
             
+            SliderBackC.CornerRadius = UDim.new(0, 6)
+            SliderBackC.Name = "SliderBackC"
+            SliderBackC.Parent = SliderBack
+            
+            SliderBar.Name = "SliderBar"
             SliderBar.Parent = SliderBack
             SliderBar.AnchorPoint = Vector2.new(0, 0.5)
             SliderBar.BackgroundColor3 = Background
             SliderBar.BackgroundTransparency = ALTransparency
             SliderBar.BorderSizePixel = 0
-            SliderBar.Position = UDim2.new(0, 96, 0.5, 0)
-            SliderBar.Size = UDim2.new(1, -158, 0, 9)
+            SliderBar.Position = UDim2.new(0, 102, 0.5, 0)
+            SliderBar.Size = UDim2.new(1, -176, 0, 10)
             
+            SliderBarC.CornerRadius = UDim.new(0, 4)
+            SliderBarC.Name = "SliderBarC"
+            SliderBarC.Parent = SliderBar
+            
+            SliderPart.Name = "SliderPart"
             SliderPart.Parent = SliderBar
             SliderPart.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             SliderPart.BorderSizePixel = 0
             SliderPart.Size = UDim2.new(0.5, 0, 1, 0)
             
+            SliderPartC.CornerRadius = UDim.new(0, 4)
+            SliderPartC.Name = "SliderPartC"
+            SliderPartC.Parent = SliderPart
+            
+            SliderValBG.Name = "SliderValBG"
             SliderValBG.Parent = SliderBack
             SliderValBG.BackgroundColor3 = Background
             SliderValBG.BackgroundTransparency = ALTransparency
             SliderValBG.BorderSizePixel = 0
             SliderValBG.AnchorPoint = Vector2.new(1, 0.5)
-            SliderValBG.Position = UDim2.new(1, -5, 0.5, 0)
-            SliderValBG.Size = UDim2.new(0, 40, 0, 22)
+            SliderValBG.Position = UDim2.new(1, -6, 0.5, 0)
+            SliderValBG.Size = UDim2.new(0, 42, 0, 24)
             SliderValBG.AutoButtonColor = false
+            SliderValBG.Font = Enum.Font.Gotham
+            SliderValBG.Text = ""
+            SliderValBG.TextColor3 = Color3.fromRGB(139, 0, 255)
+            SliderValBG.TextSize = 13.000
             
+            SliderValBGC.CornerRadius = UDim.new(0, 6)
+            SliderValBGC.Name = "SliderValBGC"
+            SliderValBGC.Parent = SliderValBG
+            
+            SliderValue.Name = "SliderValue"
             SliderValue.Parent = SliderValBG
+            SliderValue.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             SliderValue.BackgroundTransparency = 1.000
             SliderValue.BorderSizePixel = 0
             SliderValue.Size = UDim2.new(1, 0, 1, 0)
             SliderValue.Font = Enum.Font.Gotham
             SliderValue.Text = tostring(default)
             SliderValue.TextColor3 = Color3.fromRGB(139, 0, 255)
-            SliderValue.TextSize = 12.000
+            SliderValue.TextSize = 13.000
             
+            MinSlider.Name = "MinSlider"
             MinSlider.Parent = SliderModule
+            MinSlider.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             MinSlider.BackgroundTransparency = 1.000
             MinSlider.BorderSizePixel = 0
-            MinSlider.Position = UDim2.new(0, 72, 0.5, 0)
+            MinSlider.Position = UDim2.new(0, 76, 0.5, 0)
             MinSlider.AnchorPoint = Vector2.new(0, 0.5)
-            MinSlider.Size = UDim2.new(0, 16, 0, 22)
+            MinSlider.Size = UDim2.new(0, 18, 0, 24)
             MinSlider.Font = Enum.Font.Gotham
             MinSlider.Text = "-"
             MinSlider.TextColor3 = ALcolor
-            MinSlider.TextSize = 18.000
+            MinSlider.TextSize = 20.000
+            MinSlider.TextWrapped = true
             
+            AddSlider.Name = "AddSlider"
             AddSlider.Parent = SliderModule
             AddSlider.AnchorPoint = Vector2.new(1, 0.5)
+            AddSlider.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             AddSlider.BackgroundTransparency = 1.000
             AddSlider.BorderSizePixel = 0
-            AddSlider.Position = UDim2.new(1, -48, 0.5, 0)
-            AddSlider.Size = UDim2.new(0, 16, 0, 22)
+            AddSlider.Position = UDim2.new(1, -52, 0.5, 0)
+            AddSlider.Size = UDim2.new(0, 18, 0, 24)
             AddSlider.Font = Enum.Font.Gotham
             AddSlider.Text = "+"
             AddSlider.TextColor3 = ALcolor
-            AddSlider.TextSize = 18.000
+            AddSlider.TextSize = 20.000
+            AddSlider.TextWrapped = true
             
             local funcs = {
               SetValue = function(self, value)
                 local percent = (mouse.X - SliderBar.AbsolutePosition.X) / SliderBar.AbsoluteSize.X
-                if value then percent = (value - min) / (max - min) end
+                if value then
+                  percent = (value - min) / (max - min)
+                end
                 percent = math.clamp(percent, 0, 1)
                 if precise then
                   value = value or tonumber(string.format("%.1f", tostring(min + (max - min) * percent)))
@@ -869,105 +1121,243 @@ ALcolor = Color3.fromRGB(0,255,127)
             }
     
             MinSlider.MouseButton1Click:Connect(function()
-              funcs:SetValue(math.clamp(library.flags[flag] - 1, min, max))
+              local currentValue = library.flags[flag]
+              currentValue = math.clamp(currentValue - 1, min, max)
+              funcs:SetValue(currentValue)
             end)
+    
             AddSlider.MouseButton1Click:Connect(function()
-              funcs:SetValue(math.clamp(library.flags[flag] + 1, min, max))
+              local currentValue = library.flags[flag]
+              currentValue = math.clamp(currentValue + 1, min, max)
+              funcs:SetValue(currentValue)
             end)
+            
             funcs:SetValue(default)
     
-            local dragging = false
+            local dragging, boxFocused, allowed = false, false, {
+              [""] = true,
+              ["-"] = true
+            }
+    
             SliderBar.InputBegan:Connect(function(input)
-              if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-                funcs:SetValue(); dragging = true
+              if input.UserInputType == Enum.UserInputType.MouseButton1 then
+                funcs:SetValue()
+                dragging = true
               end
             end)
+    
             services.UserInputService.InputEnded:Connect(function(input)
-              if dragging and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
+              if dragging and input.UserInputType == Enum.UserInputType.MouseButton1 then
                 dragging = false
               end
             end)
+    
             services.UserInputService.InputChanged:Connect(function(input)
-              if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+              if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
                 funcs:SetValue()
               end
             end)
+
+            SliderBar.InputBegan:Connect(function(input)
+              if input.UserInputType == Enum.UserInputType.Touch then
+                funcs:SetValue()
+                dragging = true
+              end
+            end)
+    
+            services.UserInputService.InputEnded:Connect(function(input)
+              if dragging and input.UserInputType == Enum.UserInputType.Touch then
+                dragging = false
+              end
+            end)
+    
+            services.UserInputService.InputChanged:Connect(function(input)
+              if dragging and input.UserInputType == Enum.UserInputType.Touch then
+                funcs:SetValue()
+              end
+            end)
+    
+            SliderValue.Focused:Connect(function()
+              boxFocused = true
+            end)
+    
+            SliderValue.FocusLost:Connect(function()
+              boxFocused = false
+              if SliderValue.Text == "" then
+                funcs:SetValue(default)
+              end
+            end)
+    
+            SliderValue:GetPropertyChangedSignal("Text"):Connect(function()
+              if not boxFocused then return end
+              SliderValue.Text = SliderValue.Text:gsub("%D+", "")
+              
+              local text = SliderValue.Text
+              
+              if not tonumber(text) then
+                SliderValue.Text = SliderValue.Text:gsub('%D+', '')
+              elseif not allowed[text] then
+                if tonumber(text) > max then
+                  text = max
+                  SliderValue.Text = tostring(max)
+                end
+                funcs:SetValue(tonumber(text))
+              end
+            end)
+    
             return funcs
           end
 
           function section.Dropdown(section, text, flag, options, callback)
             local callback = callback or function() end
-            options = options or {}
+            local options = options or {}
+            assert(text, "No text provided")
+            assert(flag, "No flag provided")
+    
             library.flags[flag] = nil
+            
             local DropdownModule = Instance.new("Frame")
             local DropdownTop = Instance.new("TextButton")
+            local DropdownTopC = Instance.new("UICorner")
             local DropdownOpen = Instance.new("TextButton")
             local DropdownText = Instance.new("TextBox")
             local DropdownModuleL = Instance.new("UIListLayout")
+            local Option = Instance.new("TextButton")
+            local OptionC = Instance.new("UICorner")        
     
+            DropdownModule.Name = "DropdownModule"
             DropdownModule.Parent = Objs
+            DropdownModule.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             DropdownModule.BackgroundTransparency = 1.000
+            DropdownModule.BorderSizePixel = 0
             DropdownModule.ClipsDescendants = true
-            DropdownModule.Size = UDim2.new(1, 0, 0, 32)
+            DropdownModule.Position = UDim2.new(0, 0, 0, 0)
+            DropdownModule.Size = UDim2.new(1, 0, 0, 34)
             
+            DropdownTop.Name = "DropdownTop"
             DropdownTop.Parent = DropdownModule
             DropdownTop.BackgroundColor3 = zyColor
             DropdownTop.BackgroundTransparency = ALTransparency
             DropdownTop.BorderSizePixel = 0
-            DropdownTop.Size = UDim2.new(1, 0, 0, 32)
+            DropdownTop.Size = UDim2.new(1, 0, 0, 34)
             DropdownTop.AutoButtonColor = false
+            DropdownTop.Font = Enum.Font.GothamSemibold
             DropdownTop.Text = ""
+            DropdownTop.TextColor3 = ALcolor
+            DropdownTop.TextSize = 14.000
+            DropdownTop.TextXAlignment = Enum.TextXAlignment.Left
             
+            DropdownTopC.CornerRadius = UDim.new(0, 6)
+            DropdownTopC.Name = "DropdownTopC"
+            DropdownTopC.Parent = DropdownTop
+            
+            DropdownOpen.Name = "DropdownOpen"
             DropdownOpen.Parent = DropdownTop
             DropdownOpen.AnchorPoint = Vector2.new(1, 0.5)
+            DropdownOpen.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             DropdownOpen.BackgroundTransparency = 1.000
             DropdownOpen.BorderSizePixel = 0
-            DropdownOpen.Position = UDim2.new(1, -5, 0.5, 0)
-            DropdownOpen.Size = UDim2.new(0, 18, 0, 18)
+            DropdownOpen.Position = UDim2.new(1, -6, 0.5, 0)
+            DropdownOpen.Size = UDim2.new(0, 20, 0, 20)
             DropdownOpen.Font = Enum.Font.Gotham
             DropdownOpen.Text = "+"
             DropdownOpen.TextColor3 = ALcolor
-            DropdownOpen.TextSize = 20.000
+            DropdownOpen.TextSize = 22.000
+            DropdownOpen.TextWrapped = true
             
+            DropdownText.Name = "DropdownText"
             DropdownText.Parent = DropdownTop
+            DropdownText.BackgroundColor3 = Color3.fromRGB(139, 0, 255)
             DropdownText.BackgroundTransparency = 1.000
             DropdownText.BorderSizePixel = 0
             DropdownText.Position = UDim2.new(0, 8, 0, 0)
-            DropdownText.Size = UDim2.new(1, -32, 0, 32)
+            DropdownText.Size = UDim2.new(1, -34, 0, 34)
             DropdownText.Font = Enum.Font.GothamSemibold
             DropdownText.PlaceholderColor3 = Color3.fromRGB(139, 0, 255)
             DropdownText.PlaceholderText = text
             DropdownText.Text = ""
             DropdownText.TextColor3 = Color3.fromRGB(139, 0, 255)
-            DropdownText.TextSize = 13.000
+            DropdownText.TextSize = 14.000
             DropdownText.TextXAlignment = Enum.TextXAlignment.Left
             
+            DropdownModuleL.Name = "DropdownModuleL"
             DropdownModuleL.Parent = DropdownModule
             DropdownModuleL.SortOrder = Enum.SortOrder.LayoutOrder
-            DropdownModuleL.Padding = UDim.new(0, 3)
+            DropdownModuleL.Padding = UDim.new(0, 4)
+    
+            local setAllVisible = function()
+              local options = DropdownModule:GetChildren() 
+              for i=1, #options do
+                local option = options[i]
+                if option:IsA("TextButton") and option.Name:match("Option_") then
+                  option.Visible = true
+                end
+              end
+            end
+    
+            local searchDropdown = function(text)
+              local options = DropdownModule:GetChildren()
+              for i=1, #options do
+                local option = options[i]
+                if text == "" then
+                  setAllVisible()
+                else
+                  if option:IsA("TextButton") and option.Name:match("Option_") then
+                    if option.Text:lower():match(text:lower()) then
+                      option.Visible = true
+                    else
+                      option.Visible = false
+                    end
+                  end
+                end
+              end
+            end
     
             local open = false
-            local function ToggleDropVis()
+            local ToggleDropVis = function()
               open = not open
+              if open then setAllVisible() end
               DropdownOpen.Text = (open and "-" or "+")
-              DropdownModule.Size = UDim2.new(1, 0, 0, (open and DropdownModuleL.AbsoluteContentSize.Y + 4 or 32))
+              DropdownModule.Size = UDim2.new(1, 0, 0, (open and DropdownModuleL.AbsoluteContentSize.Y + 4 or 34))
             end
+    
             DropdownOpen.MouseButton1Click:Connect(ToggleDropVis)
+            DropdownText.Focused:Connect(function()
+              if open then return end
+              ToggleDropVis()
+            end)
+    
+            DropdownText:GetPropertyChangedSignal("Text"):Connect(function()
+              if not open then return end
+              searchDropdown(DropdownText.Text)
+            end)
+    
+            DropdownModuleL:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+              if not open then return end
+              DropdownModule.Size = UDim2.new(1, 0, 0, (DropdownModuleL.AbsoluteContentSize.Y + 4))
+            end)
             
             local funcs = {}
             funcs.AddOption = function(self, option)
               local Option = Instance.new("TextButton")
+              local OptionC = Instance.new("UICorner")     
+    
               Option.Name = "Option_" .. option
               Option.Parent = DropdownModule
               Option.BackgroundColor3 = zyColor
-              Option.BackgroundTransparency = ALTransparency
               Option.BorderSizePixel = 0
-              Option.Size = UDim2.new(1, 0, 0, 22)
+              Option.Position = UDim2.new(0, 0, 0, 0)
+              Option.Size = UDim2.new(1, 0, 0, 24)
               Option.AutoButtonColor = false
               Option.Font = Enum.Font.Gotham
               Option.Text = option
               Option.TextColor3 = ALcolor
-              Option.TextSize = 12.000
+              Option.TextSize = 13.000
+              
+              OptionC.CornerRadius = UDim.new(0, 6)
+              OptionC.Name = "OptionC"
+              OptionC.Parent = Option
+    
               Option.MouseButton1Click:Connect(function()
                 ToggleDropVis()
                 callback(Option.Text)
@@ -975,13 +1365,25 @@ ALcolor = Color3.fromRGB(0,255,127)
                 library.flags[flag] = Option.Text
               end)
             end
-            funcs.SetOptions = function(self, opts)
-              for _, v in next, DropdownModule:GetChildren() do
-                if v.Name:match("Option_") then v:Destroy() end
-              end
-              for _, v in next, opts do funcs:AddOption(v) end
+    
+            funcs.RemoveOption = function(self, option)
+              local option = DropdownModule:FindFirstChild("Option_" .. option)
+              if option then option:Destroy() end
             end
+    
+            funcs.SetOptions = function(self, options)
+              for _, v in next, DropdownModule:GetChildren() do
+                if v.Name:match("Option_") then
+                  v:Destroy()
+                end
+              end
+              for _,v in next, options do
+                funcs:AddOption(v)
+              end
+            end
+    
             funcs:SetOptions(options)
+    
             return funcs
           end
           return section
